@@ -2,7 +2,7 @@ name: Deploy Portfolio
 
 on:
   push:
-    branches: [main, dev]
+    branches: ["**"]
   workflow_dispatch:
 
 permissions:
@@ -15,53 +15,99 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  discover:
     runs-on: ubuntu-latest
+    outputs:
+      branches: ${{ steps.list.outputs.branches }}
     steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          path: main-checkout
+      - name: List remote branches
+        id: list
+        run: |
+          BRANCHES=$(git ls-remote --heads "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" \
+            | awk '{print $2}' | sed 's#refs/heads/##' | jq -R -s -c 'split("\n")[:-1]')
+          echo "branches=$BRANCHES" >> "$GITHUB_OUTPUT"
+          echo "Branches to deploy: $BRANCHES"
 
-      - name: Checkout dev
+  build:
+    needs: discover
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: ${{ fromJson(needs.discover.outputs.branches) }}
+    steps:
+      - name: Checkout ${{ matrix.branch }}
         uses: actions/checkout@v4
         with:
-          ref: dev
-          path: dev-checkout
+          ref: ${{ matrix.branch }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Build main
-        working-directory: main-checkout
+      # main deploys to the site root (/portfolio); every other branch gets
+      # its own subpath (/portfolio/{branch}).
+      - name: Compute SITE_BASE for this branch
+        id: base
+        run: |
+          if [ "${{ matrix.branch }}" = "main" ]; then
+            echo "value=/portfolio" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=/portfolio/${{ matrix.branch }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
         env:
-          SITE_BASE: /portfolio
+          SITE_BASE: ${{ steps.base.outputs.value }}
         run: |
           npm install
           npm run build
 
-      - name: Build dev
-        working-directory: dev-checkout
-        env:
-          SITE_BASE: /portfolio/dev
-        run: |
-          npm install
-          npm run build
+      # Artifact names can't contain "/", so branches like "feature/x"
+      # need a safe stand-in name; the real branch path is restored when
+      # assembling the final site in the next job.
+      - name: Compute safe artifact name
+        id: name
+        run: echo "value=site-$(echo '${{ matrix.branch }}' | tr '/' '__')" >> "$GITHUB_OUTPUT"
 
-      - name: Assemble branch sites
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.value }}
+          path: dist
+
+  assemble:
+    needs: [discover, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download every branch's build
+        uses: actions/download-artifact@v4
+        with:
+          path: builds
+
+      - name: Assemble combined site
         run: |
-          mkdir -p site site/dev
-          cp -r main-checkout/dist/. site/
-          cp -r dev-checkout/dist/. site/dev/
+          mkdir -p site
+          for branch in $(echo '${{ needs.discover.outputs.branches }}' | jq -r '.[]'); do
+            artifact="site-$(echo "$branch" | tr '/' '__')"
+            src="builds/$artifact"
+            if [ ! -d "$src" ]; then
+              echo "No build found for $branch, skipping"
+              continue
+            fi
+            if [ "$branch" = "main" ]; then
+              cp -r "$src"/. site/
+            else
+              mkdir -p "site/$branch"
+              cp -r "$src"/. "site/$branch/"
+            fi
+          done
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
-    needs: build
+    needs: assemble
     runs-on: ubuntu-latest
     environment:
       name: github-pages
