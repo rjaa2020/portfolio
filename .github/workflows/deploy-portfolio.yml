@@ -59,6 +59,9 @@ jobs:
       - name: Build
         env:
           SITE_BASE: ${{ steps.base.outputs.value }}
+          # Only used by the retell branch's chat widget; harmless no-op
+          # for every other branch's build.
+          RETELL_PUBLIC_KEY: ${{ secrets.RETELL_PUBLIC_KEY }}
         run: |
           npm install
           npm run build
