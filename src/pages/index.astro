@@ -49,12 +49,27 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         Making Research</a>.
       </p>
       <p>
-        Outside of work, I'm a <strong>tenor saxophonist and jazz bandleader</strong> — and, at a much more
+        Outside of work, I'm a <a href={base + "music/"}><strong>tenor saxophonist and jazz bandleader</strong></a> — and, at a much more
         amateur level, a cyclist, chess player, and weightlifter. I'm also an avid gamer — mostly
         strategic deckbuilders like <em>Slay the Spire</em>, cozy sims like <em>Stardew Valley</em>,
         tightly-designed indies like <em>Hollow Knight</em>, and narrative-driven titles like
         <em>The Last of Us</em>.
       </p>
+
+      <div class="highlight-strip" aria-label="Career highlights">
+        <div class="highlight-card">
+          <div class="highlight-value">~80</div>
+          <div class="highlight-label">Partner hospitals in HIPAA/PHI P&amp;L pipeline</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-value">3M+</div>
+          <div class="highlight-label">ITAR-compliant aerospace records migrated</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-value">6h &rarr; 5m</div>
+          <div class="highlight-label">SysML model validation speedup at NVIDIA</div>
+        </div>
+      </div>
     </section>
 
     <section id="experience">
@@ -100,35 +115,9 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
             <li><strong>Publication:</strong> Presented findings at the <a href="https://www.neuromonster.org/nm2023" target="_blank" rel="noopener">International Symposium on the Mathematics of Neuroscience<Icon name="external" /></a> in Rhodes, Greece.</li>
           </ul>
         </div>
-
-        <div class="entry">
-          <span class="timeline-node" aria-hidden="true"><Icon name="chart" size={15} /></span>
-          <div class="entry-head">
-            <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.mvp-vc.com/" target="_blank" rel="noopener">Modern Venture Partners<Icon name="external" /></a></span></div>
-            <div class="entry-date">Nov 2022 – Jun 2023</div>
-          </div>
-          <div class="meta-line">Menlo Park, CA</div>
-          <ul>
-            <li><strong>Funding forecasting:</strong> Built and trained a PyTorch RNN forecasting funding trends across 2,000+ startups; presented findings directly to firm partners to inform investment strategy.</li>
-            <li><strong>SQL ETL &amp; PCA:</strong> Engineered SQL workflows processing 900,000+ investment records, applying PCA and statistical analysis to surface portfolio signals.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <span class="timeline-node" aria-hidden="true"><Icon name="fintech" size={15} /></span>
-          <div class="entry-head">
-            <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.levelgoals.com/" target="_blank" rel="noopener">Level Goals<Icon name="external" /></a></span></div>
-            <div class="entry-date">May – Aug 2022</div>
-          </div>
-          <div class="meta-line">Seattle, WA</div>
-          <ul>
-            <li><strong>Alternative credit risk:</strong> Developed a credit-score-free risk model using behavioral signals — income consistency, gig-employment history — to assess default likelihood for underserved borrowers.</li>
-            <li><strong>Executive dashboards:</strong> Built 8 dashboards covering acquisition, A/B test results, and loan-repayment KPIs.</li>
-          </ul>
-        </div>
       </div>
 
-      <p style="margin-top:8px;"><a href={base + "experience/"}>Full experience &rarr;</a></p>
+      <p style="margin-top:16px;"><a href={base + "experience/"}>Full experience (2020–2026) &rarr;</a></p>
     </section>
 
     <section id="projects">

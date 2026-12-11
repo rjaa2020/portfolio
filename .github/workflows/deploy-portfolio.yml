@@ -62,6 +62,7 @@ jobs:
           # Only used by the retell branch's chat widget; harmless no-op
           # for every other branch's build.
           RETELL_PUBLIC_KEY: ${{ secrets.RETELL_PUBLIC_KEY }}
+          ONNXRUNTIME_NODE_INSTALL: skip
         run: |
           npm install
           npm run build

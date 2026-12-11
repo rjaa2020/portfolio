@@ -1012,3 +1012,35 @@ a .icon {
     animation: none;
   }
 }
+
+/* ---- highlight strip ---- */
+.highlight-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 26px;
+}
+.highlight-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #fafafa;
+}
+.highlight-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.highlight-label {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+@media (max-width: 600px) {
+  .highlight-strip {
+    grid-template-columns: 1fr;
+  }
+}
