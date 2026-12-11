@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import headshot from "../assets/images/rahul-headshot.jpg";
-const year = new Date().getFullYear();
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <Layout>
@@ -13,7 +12,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <Image class="headshot" src={headshot} alt="Rahul Jain" />
         <div>
           <div class="name">Rahul Jain <span class="citizen-note">US Citizen</span></div>
-          <div class="tagline">Forward Deployed Engineer, Shields Health Solutions — production AI, automation, and compliance-verified data systems for regulated enterprise operations.</div>
+          <div class="tagline">Forward Deployed Engineer at Shields Health Solutions — shipping production AI and data tools in regulated healthcare.</div>
         </div>
       </div>
       <nav>
@@ -29,18 +28,16 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <section id="about">
       <h2 class="section-title">About</h2>
       <p class="lede">
-        I work at the intersection of forward deployed engineering and regulated enterprise systems —
-        turning messy operational bottlenecks into compliance-verified, production software.
+        I build production AI and data systems inside messy, regulated enterprises — turning
+        one-off operational headaches into software that actually ships.
       </p>
       <p>
-        I'm currently a Forward Deployed Engineer at <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a>, where I embed
-        directly with internal business units to ship HIPAA/PHI-compliant AI and automation systems
-        against real clinical, pharmacy, and financial data — including an autonomous P&amp;L
-        aggregation pipeline and reversible PHI redaction engine across ~80 partner hospitals.
-        Previously, I was a Forward Deployed Software Engineer at <strong>Dassault Systèmes</strong>, partnering
-        with Fortune 500 aerospace and manufacturing organizations — including Boeing, Lockheed
-        Martin, NVIDIA, Ford, Eaton, and Parker Hannifin — on 0-to-1 prototypes, ITAR-compliant
-        data migrations, and enterprise analytics platforms.
+        I'm currently a Forward Deployed Engineer at <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a>, working directly with
+        clinical, pharmacy, and finance teams to ship HIPAA-compliant automation and LLM tools —
+        including an autonomous P&amp;L pipeline and reversible PHI redaction engine across ~80
+        partner hospitals. Before that, I spent two years at <strong>Dassault Systèmes</strong> building 0-to-1
+        tools and ITAR-compliant data pipelines for Boeing, Lockheed Martin, NVIDIA, Ford, Eaton,
+        and Parker Hannifin.
       </p>
       <p>
         I studied Computer Science at <a href="https://www.pomona.edu/" target="_blank" rel="noopener">Pomona College<Icon name="external" /></a>, where my senior thesis compared
@@ -62,70 +59,73 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 
     <section id="experience">
       <h2 class="section-title">Experience</h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Forward Deployed Engineer</span> <span class="entry-org">· <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a></span></div>
-          <div class="entry-date">Nov 2026 – Present</div>
+      <div class="timeline">
+        <div class="entry">
+          <span class="timeline-node timeline-node--current" aria-hidden="true"><Icon name="shield" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Forward Deployed Engineer</span> <span class="entry-org">· <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a></span></div>
+            <div class="entry-date">Nov 2026 – Present</div>
+          </div>
+          <div class="meta-line">Seattle, WA (Remote)</div>
+          <ul>
+            <li><strong>Reversible PHI gateway &amp; P&amp;L pipeline:</strong> Built a local-first PHI detection and tokenization engine so we can safely send messy CSVs from ~80 partner hospitals to LLMs for schema inference and P&amp;L aggregation.</li>
+          </ul>
         </div>
-        <div class="meta-line">Seattle, WA (Remote)</div>
-        <ul>
-          <li>Embed with internal business units to investigate operational bottlenecks, data constraints, and HIPAA/PHI compliance boundaries, graduating recurring local workflows into reusable product capabilities.</li>
-          <li>Architecting an autonomous P&amp;L aggregation pipeline across ~80 partner hospitals with heterogeneous schemas, backed by a durable, reversible PHI detection and tokenization engine for safe LLM-driven schema inference.</li>
-          <li>Co-building a data lineage and provenance repository across enterprise data warehouses, EHRs, and Microsoft 365 systems to ground schema mapping for Finance P&amp;L aggregation and upcoming 340B compliance auditing.</li>
-          <li>Ship production workflows in Python, SQL, APIs, Power Automate, Copilot Studio, and Microsoft Graph, participating in red-team security reviews and tracking day-one adoption, time-saved, and error-reduction metrics.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Forward Deployed Software Engineer</span> <span class="entry-org">· <a href="https://www.3ds.com/" target="_blank" rel="noopener">Dassault Systèmes<Icon name="external" /></a></span></div>
-          <div class="entry-date">Jul 2024 – Nov 2026</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="aerospace" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Forward Deployed Software Engineer</span> <span class="entry-org">· <a href="https://www.3ds.com/" target="_blank" rel="noopener">Dassault Systèmes<Icon name="external" /></a></span></div>
+            <div class="entry-date">Jul 2024 – Nov 2026</div>
+          </div>
+          <div class="meta-line">Seattle, WA</div>
+          <ul>
+            <li><strong>Enterprise delivery:</strong> Embedded with Boeing, Lockheed Martin, NVIDIA, Ford, Eaton, and Parker Hannifin to turn vague problems into shipped 0-to-1 software.</li>
+            <li><strong>License platform (Lockheed Martin):</strong> Built a platform tracking 200,000+ licenses, then generalized the architecture for rollout across other enterprise clients.</li>
+            <li><strong>ITAR data migration (Parker Hannifin):</strong> Served as ITAR compliance POC while migrating 3M+ CATParts/CATProducts records with strict referential integrity.</li>
+            <li><strong>Validation &amp; CI/CD (NVIDIA):</strong> Co-designed SysML validation plugins that cut a 2M-part model check from 6 hours weekly to 5 minutes daily, plus Python CI/CD automation that cut deployment errors by 70%.</li>
+            <li><strong>0-to-1 prototypes:</strong> Built a bill-of-materials semantic graph tool for Eaton, partnered with Ford on part-reuse analytics, and won a company-wide pitch competition for a Humanoid Robotics strategy.</li>
+          </ul>
         </div>
-        <div class="meta-line">Seattle, WA</div>
-        <ul>
-          <li>Embedded directly with Fortune 500 aerospace, defense, and manufacturing clients — Boeing, Lockheed Martin, NVIDIA, Ford, Eaton, and Parker Hannifin — to scope ambiguous requirements and own end-to-end 0-to-1 delivery.</li>
-          <li>Built and deployed a license-utilization platform tracking 200,000+ licenses for Lockheed Martin, then generalized the architecture for rollout to additional enterprise clients.</li>
-          <li>Served as designated ITAR compliance point of contact while leading a migration of 3M+ CATParts/CATProducts records for Parker Hannifin with strict referential integrity.</li>
-          <li>Co-designed NVIDIA validation plugins for CATIA Magic / Cameo Systems Modeler — cutting a 2M-part SysML model's validation time from 6 hours weekly to 5 minutes automated daily — and automated CI/CD model-publishing workflows (cutting deployment errors by 70%).</li>
-          <li>Partnered with Ford on a NETVIBES part-reuse initiative, built a 0-to-1 bill-of-materials semantic graph comparison tool for Eaton, and won a company-wide pitch competition for a Humanoid Robotics integration strategy.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">ML Research Assistant</span> <span class="entry-org">· <a href="https://www.kecksci.claremont.edu/default.asp" target="_blank" rel="noopener">W.M. Keck Science Center<Icon name="external" /></a></span></div>
-          <div class="entry-date">May – Aug 2023</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="lab" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">ML Research Assistant</span> <span class="entry-org">· <a href="https://www.kecksci.claremont.edu/default.asp" target="_blank" rel="noopener">W.M. Keck Science Center<Icon name="external" /></a></span></div>
+            <div class="entry-date">May – Aug 2023</div>
+          </div>
+          <div class="meta-line">Claremont, CA</div>
+          <ul>
+            <li><strong>RL vs. human benchmarking:</strong> Built an evaluation harness comparing reinforcement-learning agents against 10,000+ human players, surfacing systematic differences in exploration, persistence, and learning curves.</li>
+            <li><strong>Publication:</strong> Presented findings at the <a href="https://www.neuromonster.org/nm2023" target="_blank" rel="noopener">International Symposium on the Mathematics of Neuroscience<Icon name="external" /></a> in Rhodes, Greece.</li>
+          </ul>
         </div>
-        <div class="meta-line">Claremont, CA</div>
-        <ul>
-          <li>Designed and ran a benchmarking study comparing reinforcement-learning agent behavior against 10,000+ human players, identifying systematic differences in learning strategy, persistence, and trajectory shape.</li>
-          <li>Presented findings at the <a href="https://www.neuromonster.org/nm2023" target="_blank" rel="noopener">International Symposium on the Mathematics of Neuroscience<Icon name="external" /></a> in Rhodes, Greece.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.mvp-vc.com/" target="_blank" rel="noopener">Modern Venture Partners<Icon name="external" /></a></span></div>
-          <div class="entry-date">Nov 2022 – Jun 2023</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="chart" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.mvp-vc.com/" target="_blank" rel="noopener">Modern Venture Partners<Icon name="external" /></a></span></div>
+            <div class="entry-date">Nov 2022 – Jun 2023</div>
+          </div>
+          <div class="meta-line">Menlo Park, CA</div>
+          <ul>
+            <li><strong>Funding forecasting:</strong> Built and trained a PyTorch RNN forecasting funding trends across 2,000+ startups; presented findings directly to firm partners to inform investment strategy.</li>
+            <li><strong>SQL ETL &amp; PCA:</strong> Engineered SQL workflows processing 900,000+ investment records, applying PCA and statistical analysis to surface portfolio signals.</li>
+          </ul>
         </div>
-        <div class="meta-line">Menlo Park, CA</div>
-        <ul>
-          <li>Built and trained a PyTorch RNN forecasting funding trends across 2,000+ startups; presented findings directly to firm partners to inform investment strategy.</li>
-          <li>Engineered SQL ETL workflows processing 900,000+ investment records, applying PCA and statistical analysis to surface portfolio signals.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.levelgoals.com/" target="_blank" rel="noopener">Level Goals<Icon name="external" /></a></span></div>
-          <div class="entry-date">May – Aug 2022</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="fintech" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.levelgoals.com/" target="_blank" rel="noopener">Level Goals<Icon name="external" /></a></span></div>
+            <div class="entry-date">May – Aug 2022</div>
+          </div>
+          <div class="meta-line">Seattle, WA</div>
+          <ul>
+            <li><strong>Alternative credit risk:</strong> Developed a credit-score-free risk model using behavioral signals — income consistency, gig-employment history — to assess default likelihood for underserved borrowers.</li>
+            <li><strong>Executive dashboards:</strong> Built 8 dashboards covering acquisition, A/B test results, and loan-repayment KPIs.</li>
+          </ul>
         </div>
-        <div class="meta-line">Seattle, WA</div>
-        <ul>
-          <li>Developed a credit-score-free risk model using behavioral signals — income consistency, gig-employment history — to assess default likelihood for underserved borrowers.</li>
-          <li>Built 8 executive-facing dashboards covering acquisition, A/B test results, and loan-repayment KPIs.</li>
-        </ul>
       </div>
 
       <p style="margin-top:8px;"><a href={base + "experience/"}>Full experience &rarr;</a></p>
@@ -214,7 +214,11 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <dt>ML &amp; AI</dt>
         <dd>PyTorch, TensorFlow, Scikit-learn, RAG pipelines, LLM deployment, evaluation harnesses, RL benchmarking, PCA</dd>
         <dt>Platforms &amp; Tools</dt>
-        <dd>FastAPI, Power Automate, Copilot Studio, Microsoft Graph, Metabase, Retool, Tableau, GitLab, GCP, AWS, Pandas, NumPy</dd>
+        <dd>FastAPI, Node.js, Copilot Studio, Microsoft Graph, Metabase, Retool, Tableau, GitHub Actions, GitLab, GCP, AWS, Pandas, NumPy</dd>
+        <dt>AI &amp; Productivity</dt>
+        <dd>Microsoft Copilot, Amazon Q, Kiro, Bedrock, AgentCore, Jira, Bitbucket, Confluence, SharePoint, Power Automate</dd>
+        <dt>Compliance &amp; Data</dt>
+        <dd>HIPAA / PHI, ITAR, 340B, EHRs, Adversarial Review</dd>
         <dt>Education</dt>
         <dd>B.A. Computer Science, <a href="https://www.pomona.edu/" target="_blank" rel="noopener">Pomona College<Icon name="external" /></a> (2024) — research in computational cognitive science and reinforcement learning</dd>
       </dl>
@@ -229,7 +233,5 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <a href="https://github.com/rjaa2020" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
-
-    <footer>&copy; {year} Rahul Jain</footer>
   </div>
 </Layout>

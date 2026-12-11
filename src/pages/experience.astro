@@ -8,104 +8,112 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <h1 class="page-title">Experience</h1>
 
     <section>
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Forward Deployed Engineer</span> <span class="entry-org">· <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a></span></div>
-          <div class="entry-date">Nov 2026 – Present</div>
+      <div class="timeline">
+        <div class="entry">
+          <span class="timeline-node timeline-node--current" aria-hidden="true"><Icon name="shield" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Forward Deployed Engineer</span> <span class="entry-org">· <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a></span></div>
+            <div class="entry-date">Nov 2026 – Present</div>
+          </div>
+          <div class="meta-line">Seattle, WA (Remote)</div>
+          <ul>
+            <li><strong>Reversible PHI gateway &amp; P&amp;L pipeline:</strong> Architecting an autonomous P&amp;L aggregator across ~80 partner hospitals with wildly different CSV schemas, backed by a local-first, undoable PHI tokenization engine for safe LLM schema inference.</li>
+            <li><strong>Production workflows &amp; adversarial review:</strong> Ship Python, SQL, API, Power Automate, Copilot Studio, and Microsoft Graph tools — including automated interview superday scheduling — with pre-release security reviews and day-one ROI metrics.</li>
+          </ul>
         </div>
-        <div class="meta-line">Seattle, WA (Remote)</div>
-        <ul>
-          <li>Embed directly with internal business units to investigate operational bottlenecks, data constraints, and HIPAA/PHI compliance boundaries, turning recurring local workflows into reusable product capabilities.</li>
-          <li>Architecting an autonomous P&amp;L aggregation pipeline across ~80 partner hospitals with heterogeneous schemas, powered by a local-first, reversible PHI detection and tokenization engine for safe LLM-driven schema and data-type inference.</li>
-          <li>Co-building a data lineage and provenance repository tracking dataset interconnections across enterprise data warehouses, EHRs, and Microsoft 365 systems to support Finance P&amp;L aggregation and upcoming 340B compliance auditing.</li>
-          <li>Build and operate production workflows using Python, SQL, APIs, Power Automate, Copilot Studio, and Microsoft Graph — including constraint-satisfaction scheduling automation for interview superdays — with red-team security reviews and day-one metrics for adoption, time saved, and error reduction.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Forward Deployed Software Engineer</span> <span class="entry-org">· <a href="https://www.3ds.com/" target="_blank" rel="noopener">Dassault Systèmes<Icon name="external" /></a></span></div>
-          <div class="entry-date">Jul 2024 – Nov 2026</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="aerospace" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Forward Deployed Software Engineer</span> <span class="entry-org">· <a href="https://www.3ds.com/" target="_blank" rel="noopener">Dassault Systèmes<Icon name="external" /></a></span></div>
+            <div class="entry-date">Jul 2024 – Nov 2026</div>
+          </div>
+          <div class="meta-line">Seattle, WA</div>
+          <ul>
+            <li><strong>Embedded 0-to-1 delivery:</strong> Partnered directly with Boeing, Lockheed Martin, NVIDIA, Ford, Eaton, and Parker Hannifin to scope ambiguous operational problems and ship production tools.</li>
+            <li><strong>License platform (Lockheed Martin):</strong> Built a 0-to-1 platform tracking 200,000+ licenses, then generalized the architecture for other enterprise clients.</li>
+            <li><strong>ITAR data migration (Parker Hannifin):</strong> Acted as designated ITAR compliance POC while migrating 3M+ CATParts/CATProducts records with full referential integrity.</li>
+            <li><strong>SysML validation (NVIDIA):</strong> Co-designed CATIA Magic / Cameo Systems Modeler plugins that cut validation on a 2M-part model from 6 hours weekly to 5 minutes automated daily.</li>
+            <li><strong>CI/CD automation:</strong> Automated Python model-publishing pipelines with built-in testing and alerts, cutting deployment errors by 70% and saving ~10 hours/week.</li>
+            <li><strong>Prototypes &amp; strategy:</strong> Built a bill-of-materials semantic graph comparison tool for Eaton, led a NETVIBES part-reuse effort with Ford, and won a company-wide pitch competition for Humanoid Robotics integration.</li>
+          </ul>
         </div>
-        <div class="meta-line">Seattle, WA</div>
-        <ul>
-          <li>Embedded directly with Fortune 500 aerospace, defense, and manufacturing clients — Boeing, Lockheed Martin, NVIDIA, Ford, Eaton, and Parker Hannifin — to translate ambiguous requirements into concrete specs and 0-to-1 production systems.</li>
-          <li>Built and deployed a license-utilization platform tracking 200,000+ licenses for Lockheed Martin, then generalized the architecture for rollout to additional enterprise clients.</li>
-          <li>Served as designated ITAR compliance point of contact while leading a migration of 3M+ CATParts/CATProducts records for Parker Hannifin with strict referential integrity.</li>
-          <li>Co-designed NVIDIA validation plugins for CATIA Magic and Cameo Systems Modeler, cutting validation time on a 2M-part SysML model from 6 hours weekly to 5 minutes automated daily.</li>
-          <li>Automated CI/CD model-publishing workflows in Python with testing and failure notifications, cutting deployment errors by 70% and eliminating ~10 hours/week of manual work.</li>
-          <li>Partnered with Ford on a NETVIBES part-reuse initiative, built a 0-to-1 bill-of-materials semantic graph comparison tool for Eaton, and won a company-wide pitch competition for a Humanoid Robotics integration strategy on the 3DEXPERIENCE Platform.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Lead Undergraduate Software Developer</span> <span class="entry-org">· <a href="https://www.kecksci.claremont.edu/default.asp" target="_blank" rel="noopener">W.M. Keck Science Center<Icon name="external" /></a></span></div>
-          <div class="entry-date">Dec 2021 – Aug 2023</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="lab" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Lead Undergraduate Software Developer</span> <span class="entry-org">· <a href="https://www.kecksci.claremont.edu/default.asp" target="_blank" rel="noopener">W.M. Keck Science Center<Icon name="external" /></a></span></div>
+            <div class="entry-date">Dec 2021 – Aug 2023</div>
+          </div>
+          <div class="meta-line">Claremont, CA · Part-time through the school year, full-time in summer 2023</div>
+          <ul>
+            <li><strong>Evaluation harness:</strong> Built an evaluation harness comparing reinforcement-learning agents against 10,000+ human players, surfacing systematic differences in exploration, persistence, and learning curves.</li>
+            <li><strong>Human insight signatures:</strong> Characterized a "leapy" signature in human learning trajectories — non-linear jumps consistent with sudden insight — absent from incremental, gradient-based agent learning.</li>
+            <li><strong>Publication:</strong> Presented findings at the <a href="https://www.neuromonster.org/nm2023" target="_blank" rel="noopener">International Symposium on the Mathematics of Neuroscience<Icon name="external" /></a> in Rhodes, Greece.</li>
+          </ul>
         </div>
-        <div class="meta-line">Claremont, CA · Part-time through the school year, full-time in summer 2023</div>
-        <ul>
-          <li>Designed and ran a benchmarking and evaluation harness comparing reinforcement-learning agent behavior against 10,000+ human players, identifying systematic differences in strategy-space exploration, persistence on suboptimal strategies, and the shape of learning curves.</li>
-          <li>Characterized a "leapy" signature in human learning trajectories — non-linear jumps consistent with sudden insight — absent from incremental, gradient-based agent learning.</li>
-          <li>Presented findings at the <a href="https://www.neuromonster.org/nm2023" target="_blank" rel="noopener">International Symposium on the Mathematics of Neuroscience<Icon name="external" /></a> in Rhodes, Greece.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.mvp-vc.com/" target="_blank" rel="noopener">Modern Venture Partners<Icon name="external" /></a></span></div>
-          <div class="entry-date">Nov 2022 – Jun 2023</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="chart" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.mvp-vc.com/" target="_blank" rel="noopener">Modern Venture Partners<Icon name="external" /></a></span></div>
+            <div class="entry-date">Nov 2022 – Jun 2023</div>
+          </div>
+          <div class="meta-line">Menlo Park, CA</div>
+          <ul>
+            <li><strong>Funding forecasting:</strong> Built and trained a PyTorch RNN forecasting funding trends across 2,000+ startups; presented findings directly to firm partners to inform investment strategy.</li>
+            <li><strong>SQL ETL &amp; PCA:</strong> Engineered SQL workflows processing 900,000+ investment records aggregated from Crunchbase, CB Insights, and PitchBook under inconsistent schemas, applying PCA and statistical analysis to surface portfolio signals.</li>
+          </ul>
         </div>
-        <div class="meta-line">Menlo Park, CA</div>
-        <ul>
-          <li>Built and trained a PyTorch RNN forecasting funding trends across 2,000+ startups; presented findings directly to firm partners to inform investment strategy.</li>
-          <li>Engineered SQL ETL workflows processing 900,000+ investment records aggregated from Crunchbase, CB Insights, and PitchBook under inconsistent source schemas, applying PCA and statistical analysis to surface portfolio signals.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.levelgoals.com/" target="_blank" rel="noopener">Level Goals<Icon name="external" /></a></span></div>
-          <div class="entry-date">May – Aug 2022</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="fintech" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Data Analyst Intern</span> <span class="entry-org">· <a href="https://www.levelgoals.com/" target="_blank" rel="noopener">Level Goals<Icon name="external" /></a></span></div>
+            <div class="entry-date">May – Aug 2022</div>
+          </div>
+          <div class="meta-line">Seattle, WA</div>
+          <ul>
+            <li><strong>Alternative credit risk:</strong> Developed a credit-score-free risk model using behavioral signals — income consistency, gig-employment history — to assess default likelihood for underserved borrowers.</li>
+            <li><strong>Executive dashboards:</strong> Built 8 dashboards in Metabase and Retool covering acquisition, A/B test results, and loan-repayment KPIs, presented directly to leadership and VC stakeholders.</li>
+          </ul>
         </div>
-        <div class="meta-line">Seattle, WA</div>
-        <ul>
-          <li>Developed a credit-score-free risk model using behavioral signals — income consistency, gig-employment history — to assess default likelihood for underserved borrowers.</li>
-          <li>Built 8 executive-facing dashboards in Metabase and Retool covering acquisition, A/B test results, and loan-repayment KPIs, presented directly to leadership and VC stakeholders.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Teaching Assistant</span> <span class="entry-org">· <a href="https://www.pomona.edu/" target="_blank" rel="noopener">Pomona College<Icon name="external" /></a> Computer Science Department</span></div>
-          <div class="entry-date">2022 – 2024</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="graduation" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role">Teaching Assistant</span> <span class="entry-org">· <a href="https://www.pomona.edu/" target="_blank" rel="noopener">Pomona College<Icon name="external" /></a> Computer Science Department</span></div>
+            <div class="entry-date">2022 – 2024</div>
+          </div>
+          <div class="meta-line">Claremont, CA</div>
+          <ul>
+            <li><strong>Coursework mentorship:</strong> Supported 30+ students across linear algebra and neural network dynamics, translating abstract mathematical material into intuitive models through office hours and small-group instruction.</li>
+          </ul>
         </div>
-        <div class="meta-line">Claremont, CA</div>
-        <ul>
-          <li>Supported 30+ students across linear algebra and neural network dynamics coursework, translating abstract mathematical material into intuitive models through office hours and small-group instruction.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role"><a href={base + "experience/graphite-group/"}>Graphite Group</a></span></div>
-          <div class="entry-date">2020 – 2022</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="briefcase" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role"><a href={base + "experience/graphite-group/"}>Graphite Group</a></span></div>
+            <div class="entry-date">2020 – 2022</div>
+          </div>
+          <div class="meta-line">Claremont Colleges</div>
+          <ul>
+            <li><strong>Client engagements:</strong> Consulting projects spanning growth marketing, real estate finance, and fintech across a student-run firm serving the five Claremont Colleges.</li>
+          </ul>
         </div>
-        <div class="meta-line">Claremont Colleges</div>
-        <ul>
-          <li>Consulting engagements spanning growth marketing, real estate finance, and fintech across a student-run firm serving the five Claremont Colleges.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role"><a href={base + "experience/rlcie-bd-manager/"}>Business Development On-Campus Manager</a></span> <span class="entry-org">· RLCIE</span></div>
-          <div class="entry-date">2020 – 2022</div>
+        <div class="entry">
+          <span class="timeline-node" aria-hidden="true"><Icon name="spark" size={15} /></span>
+          <div class="entry-head">
+            <div><span class="entry-role"><a href={base + "experience/rlcie-bd-manager/"}>Business Development On-Campus Manager</a></span> <span class="entry-org">· RLCIE</span></div>
+            <div class="entry-date">2020 – 2022</div>
+          </div>
+          <div class="meta-line">Claremont McKenna College</div>
+          <ul>
+            <li><strong>Campus entrepreneurship:</strong> One of five campus leads connecting student founders to the RLCIE network across the Claremont Colleges.</li>
+          </ul>
         </div>
-        <div class="meta-line">Claremont McKenna College</div>
-        <ul>
-          <li>One of five campus leads connecting student entrepreneurs to the RLCIE network across the Claremont Colleges.</li>
-        </ul>
       </div>
 
       <div class="subsection">

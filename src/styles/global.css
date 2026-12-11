@@ -537,6 +537,13 @@ footer.site-footer {
   border-top: 1px solid var(--line);
   margin-top: 40px;
 }
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
 
 /* ---- origins index + detail pages ---- */
 
@@ -898,4 +905,110 @@ a .icon {
 }
 .abstract-quote p:last-child {
   margin-bottom: 0;
+}
+
+/* ---- experience timeline ---- */
+.timeline {
+  position: relative;
+  padding-left: 44px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent) 0%, var(--line) 32%, var(--line) 100%);
+  border-radius: 2px;
+}
+.timeline .entry {
+  position: relative;
+  margin-bottom: 30px;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.timeline .entry:last-child {
+  margin-bottom: 0;
+}
+.timeline-ready .timeline .entry {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.timeline-ready .timeline .entry.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.timeline-node {
+  position: absolute;
+  left: -44px;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.timeline .entry:hover .timeline-node {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: scale(1.06);
+}
+.timeline-node--current {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.timeline-node--current::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  animation: timeline-pulse 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes timeline-pulse {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+@media (max-width: 520px) {
+  .timeline {
+    padding-left: 36px;
+  }
+  .timeline::before {
+    left: 12px;
+  }
+  .timeline-node {
+    left: -36px;
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline .entry,
+  .timeline-ready .timeline .entry {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .timeline-node--current::after {
+    animation: none;
+  }
 }

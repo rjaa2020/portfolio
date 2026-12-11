@@ -115,8 +115,9 @@ const path = Astro.url.pathname;
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap">
-        &copy; {new Date().getFullYear()} Rahul Jain &middot; <a href={base + "contact/"}>Get in touch</a>
+      <div class="wrap footer-inner">
+        <span>&copy; {new Date().getFullYear()} Rahul Jain &middot; <a href={base + "contact/"}>Get in touch</a></span>
+        <span class="footer-updated">Last updated {new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
       </div>
     </footer>
     <div class="lightbox-overlay" id="lightbox-overlay">
@@ -176,4 +177,44 @@ const path = Astro.url.pathname;
 
   setupRibbonAutoHide();
   document.addEventListener("astro:page-load", setupRibbonAutoHide);
+
+  function setupTimelineReveal() {
+    const entries = document.querySelectorAll(".timeline .entry");
+    if (!entries.length) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      entries.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    document.documentElement.classList.add("timeline-ready");
+
+    const observer = new IntersectionObserver(
+      (items) => {
+        items.forEach((item) => {
+          if (item.isIntersecting) {
+            item.target.classList.add("is-visible");
+            observer.unobserve(item.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    entries.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add("is-visible");
+      } else {
+        el.style.transitionDelay = `${Math.min(idx * 50, 200)}ms`;
+        observer.observe(el);
+      }
+    });
+  }
+
+  setupTimelineReveal();
+  document.addEventListener("astro:page-load", setupTimelineReveal);
 </script>
