@@ -37,13 +37,13 @@ jobs:
         branch: ${{ fromJson(needs.discover.outputs.branches) }}
     steps:
       - name: Checkout ${{ matrix.branch }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: ${{ matrix.branch }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
 
       # main deploys to the site root (/portfolio); every other branch gets
       # its own subpath (/portfolio/{branch}).
@@ -73,7 +73,7 @@ jobs:
         id: name
         run: echo "value=site-$(echo '${{ matrix.branch }}' | tr '/' '__')" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.name.outputs.value }}
           path: dist
@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download every branch's build
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           path: builds
 

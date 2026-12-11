@@ -1,6 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
+import { Image } from "astro:assets";
+import saxSolo from "../assets/images/rahul-saxophone.jpg";
+import saxBand from "../assets/images/rahul-saxophone-band.jpg";
+import saxGroup from "../assets/images/rahul-saxophone-group.jpg";
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <Layout title="Music — Rahul Jain">
@@ -8,9 +12,9 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <h1 class="page-title">Tenor Saxophonist &amp; Bandleader</h1>
 
     <div class="photo-row">
-      <img class="page-photo" src={base + "images/rahul-saxophone.jpg"} alt="Rahul Jain playing tenor saxophone on stage" width="792" height="1161" />
-      <img class="page-photo" src={base + "images/rahul-saxophone-band.jpg"} alt="Rahul Jain performing tenor saxophone with a jazz band" width="652" height="794" />
-      <img class="page-photo" src={base + "images/rahul-saxophone-group.jpg"} alt="Rahul Jain performing tenor saxophone with a group on stage" width="900" height="579" />
+      <Image class="page-photo" src={saxSolo} alt="Rahul Jain playing tenor saxophone on stage" width={792} height={1161} />
+      <Image class="page-photo" src={saxBand} alt="Rahul Jain performing tenor saxophone with a jazz band" width={652} height={794} />
+      <Image class="page-photo" src={saxGroup} alt="Rahul Jain performing tenor saxophone with a group on stage" width={900} height={579} />
     </div>
 
     <section>

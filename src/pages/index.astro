@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
+import { Image } from "astro:assets";
+import headshot from "../assets/images/rahul-headshot.jpg";
 const year = new Date().getFullYear();
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
@@ -8,10 +10,10 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
   <div class="wrap">
     <header class="site-header">
       <div class="header-top">
-        <img class="headshot" src={base + "images/rahul-headshot.jpg"} alt="Rahul Jain" width="140" height="140" />
+        <Image class="headshot" src={headshot} alt="Rahul Jain" />
         <div>
           <div class="name">Rahul Jain <span class="citizen-note">US Citizen</span></div>
-          <div class="tagline">Forward Deployed Engineer, Dassault Systèmes — data pipelines, analytics, and applied ML for enterprise decision-making.</div>
+          <div class="tagline">Forward Deployed Engineer, Shields Health Solutions — production AI, automation, and compliance-verified data systems for regulated enterprise operations.</div>
         </div>
       </div>
       <nav>
@@ -27,16 +29,18 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <section id="about">
       <h2 class="section-title">About</h2>
       <p class="lede">
-        I work at the intersection of data engineering and business strategy — building the
-        pipelines and models, then translating them into decisions executives can act on.
+        I work at the intersection of forward deployed engineering and regulated enterprise systems —
+        turning messy operational bottlenecks into compliance-verified, production software.
       </p>
       <p>
-        I'm currently a Forward Deployed Engineer at Dassault Systèmes, where I partner directly with
-        <strong>Fortune 500 engineering organizations</strong> — including Boeing, NVIDIA, and Ford — to scope
-        problems, build analytics platforms, and drive adoption of the systems I ship. Before
-        that, I built forecasting models for early-stage venture funds, alternative credit-risk
-        models for underserved borrowers, and ran a reinforcement-learning benchmarking study
-        comparing human and machine learning behavior.
+        I'm currently a Forward Deployed Engineer at <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a>, where I embed
+        directly with internal business units to ship HIPAA/PHI-compliant AI and automation systems
+        against real clinical, pharmacy, and financial data — including an autonomous P&amp;L
+        aggregation pipeline and reversible PHI redaction engine across ~80 partner hospitals.
+        Previously, I was a Forward Deployed Software Engineer at <strong>Dassault Systèmes</strong>, partnering
+        with Fortune 500 aerospace and manufacturing organizations — including Boeing, Lockheed
+        Martin, NVIDIA, Ford, Eaton, and Parker Hannifin — on 0-to-1 prototypes, ITAR-compliant
+        data migrations, and enterprise analytics platforms.
       </p>
       <p>
         I studied Computer Science at <a href="https://www.pomona.edu/" target="_blank" rel="noopener">Pomona College<Icon name="external" /></a>, where my senior thesis compared
@@ -61,16 +65,30 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 
       <div class="entry">
         <div class="entry-head">
-          <div><span class="entry-role">Forward Deployed Engineer</span> <span class="entry-org">· <a href="https://www.3ds.com/" target="_blank" rel="noopener">Dassault Systèmes<Icon name="external" /></a></span></div>
-          <div class="entry-date">Jul 2024 – Present</div>
+          <div><span class="entry-role">Forward Deployed Engineer</span> <span class="entry-org">· <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a></span></div>
+          <div class="entry-date">Nov 2026 – Present</div>
+        </div>
+        <div class="meta-line">Seattle, WA (Remote)</div>
+        <ul>
+          <li>Embed with internal business units to investigate operational bottlenecks, data constraints, and HIPAA/PHI compliance boundaries, graduating recurring local workflows into reusable product capabilities.</li>
+          <li>Architecting an autonomous P&amp;L aggregation pipeline across ~80 partner hospitals with heterogeneous schemas, backed by a durable, reversible PHI detection and tokenization engine for safe LLM-driven schema inference.</li>
+          <li>Co-building a data lineage and provenance repository across enterprise data warehouses, EHRs, and Microsoft 365 systems to ground schema mapping for Finance P&amp;L aggregation and upcoming 340B compliance auditing.</li>
+          <li>Ship production workflows in Python, SQL, APIs, Power Automate, Copilot Studio, and Microsoft Graph, participating in red-team security reviews and tracking day-one adoption, time-saved, and error-reduction metrics.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div><span class="entry-role">Forward Deployed Software Engineer</span> <span class="entry-org">· <a href="https://www.3ds.com/" target="_blank" rel="noopener">Dassault Systèmes<Icon name="external" /></a></span></div>
+          <div class="entry-date">Jul 2024 – Nov 2026</div>
         </div>
         <div class="meta-line">Seattle, WA</div>
         <ul>
-          <li>Embed directly with Fortune 500 clients — Boeing, NVIDIA, and Ford — to scope requirements and own end-to-end delivery of analytics systems that inform operational and executive decisions.</li>
-          <li>Partner with Ford engineers on the 3DEXPERIENCE Platform to surface part-reuse opportunities and reduce cost rollup across future vehicle production programs.</li>
-          <li>Built and deployed a license-utilization platform tracking software adoption across large engineering orgs, then generalized the architecture for rollout to additional clients.</li>
-          <li>Automated model-publishing workflows via CI/CD and Python, with testing and failure notifications, eliminating roughly 10 hours per week of manual work.</li>
-          <li>Won a company-wide pitch competition for a Humanoid Robotics integration strategy on the 3DEXPERIENCE Platform.</li>
+          <li>Embedded directly with Fortune 500 aerospace, defense, and manufacturing clients — Boeing, Lockheed Martin, NVIDIA, Ford, Eaton, and Parker Hannifin — to scope ambiguous requirements and own end-to-end 0-to-1 delivery.</li>
+          <li>Built and deployed a license-utilization platform tracking 200,000+ licenses for Lockheed Martin, then generalized the architecture for rollout to additional enterprise clients.</li>
+          <li>Served as designated ITAR compliance point of contact while leading a migration of 3M+ CATParts/CATProducts records for Parker Hannifin with strict referential integrity.</li>
+          <li>Co-designed NVIDIA validation plugins for CATIA Magic / Cameo Systems Modeler — cutting a 2M-part SysML model's validation time from 6 hours weekly to 5 minutes automated daily — and automated CI/CD model-publishing workflows (cutting deployment errors by 70%).</li>
+          <li>Partnered with Ford on a NETVIBES part-reuse initiative, built a 0-to-1 bill-of-materials semantic graph comparison tool for Eaton, and won a company-wide pitch competition for a Humanoid Robotics integration strategy.</li>
         </ul>
       </div>
 
@@ -194,9 +212,9 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <dt>Languages</dt>
         <dd>Python, SQL (PostgreSQL), R, Java, JavaScript, Bash, PowerShell</dd>
         <dt>ML &amp; AI</dt>
-        <dd>PyTorch, TensorFlow, Scikit-learn, RAG pipelines, LLM deployment, prompt engineering, RL benchmarking, PCA</dd>
-        <dt>Tools</dt>
-        <dd>Metabase, Retool, Tableau, GitLab, Jupyter, GCP, AWS, Pandas, NumPy</dd>
+        <dd>PyTorch, TensorFlow, Scikit-learn, RAG pipelines, LLM deployment, evaluation harnesses, RL benchmarking, PCA</dd>
+        <dt>Platforms &amp; Tools</dt>
+        <dd>FastAPI, Power Automate, Copilot Studio, Microsoft Graph, Metabase, Retool, Tableau, GitLab, GCP, AWS, Pandas, NumPy</dd>
         <dt>Education</dt>
         <dd>B.A. Computer Science, <a href="https://www.pomona.edu/" target="_blank" rel="noopener">Pomona College<Icon name="external" /></a> (2024) — research in computational cognitive science and reinforcement learning</dd>
       </dl>

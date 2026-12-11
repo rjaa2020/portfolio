@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
+import { Image } from "astro:assets";
+import hexxedTalk from "../assets/images/rahul-hexxed-talk.jpg";
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <Layout title="AI & Decision Making Research — Rahul Jain">
@@ -13,7 +15,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       actually distinctive about how humans learn, generalize, and make decisions.
     </p>
 
-    <img class="page-photo" src={base + "images/rahul-hexxed-talk.jpg"} alt="Rahul Jain presenting Hexxed research at the International Symposium on the Mathematics of Neuroscience, Rhodes, Greece" width="900" height="501" style="max-width:600px;" />
+    <Image class="page-photo" src={hexxedTalk} alt="Rahul Jain presenting Hexxed research at the International Symposium on the Mathematics of Neuroscience, Rhodes, Greece" width={900} height={501} style="max-width:600px;" />
 
     <section>
       <div class="subsection">
