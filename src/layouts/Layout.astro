@@ -5,6 +5,7 @@ export interface Props {
 }
 import { getCollection } from "astro:content";
 import { searchablePages } from "../data/search-pages.js";
+import { discoverSitePages } from "../utils/search-content.js";
 
 const {
   title = "Rahul Jain",
@@ -13,39 +14,33 @@ const {
 
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 const posts = await getCollection("writing", ({ data }) => !data.draft);
-const sectionLabels = {
-  "": "Home",
-  experience: "Experience",
-  research: "Research",
-  academic: "Academic",
-  music: "Music",
-  origins: "Origins",
-  writing: "Writing",
-  contact: "Contact",
-};
-const sectionFor = (path) => sectionLabels[path.split("/")[0]] ?? "Site";
-const sitePages = searchablePages.map(([title, path, description, keywords]) => ({
-  title,
-  description,
-  keywords,
-  tags: [],
-  body: "",
-  date: "",
-  url: base + path,
-  fetchUrl: base + path,
-  section: sectionFor(path),
-}));
+const rawAstroFiles = import.meta.glob("/src/pages/**/*.astro", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const sitePages = discoverSitePages(rawAstroFiles, searchablePages, base).map(
+  ({ title, description, keywords, tags, date, url, section }) => ({
+    title,
+    description,
+    keywords,
+    tags,
+    date,
+    url,
+    section,
+  })
+);
 const writingIndex = posts.map((post) => ({
   title: post.data.title,
   description: post.data.description,
   keywords: post.data.tags ?? [],
   tags: post.data.tags ?? [],
-  body: post.body,
   date: post.data.pubDate.toISOString(),
   url: base + "writing/" + post.slug + "/",
   section: "Writing",
 }));
 const serializedSearchIndex = JSON.stringify([...sitePages, ...writingIndex]).replace(/</g, "\\u003c");
+const searchEndpoint = base + "search-index.json";
 const nav = [
   { href: "", label: "Home" },
   { href: "experience/", label: "Experience" },
@@ -65,13 +60,16 @@ const path = Astro.url.pathname;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style is:global>
       @import "../styles/global.css";
     </style>
   </head>
   <body>
     <div class="topbar" id="topbar">
-      <div class="top-ribbon">
+      <div class="top-ribbon" id="top-ribbon">
         <div class="top-ribbon-clip">
           <div class="wrap top-ribbon-inner">
             <span>US Citizen</span>
@@ -89,14 +87,14 @@ const path = Astro.url.pathname;
         <div class="header-row">
           <a href={base} class="name">Rahul Jain</a>
           <div class="site-search">
-            <form class="search-form" id="search-form" role="search" data-search-index={serializedSearchIndex}>
-              <label class="sr-only" for="search-input">Search site</label>
-              <input id="search-input" type="search" placeholder="Search site..." autocomplete="off" />
+            <form class="search-form" id="search-form" role="search" data-search-index={serializedSearchIndex} data-search-endpoint={searchEndpoint}>
+              <label class="sr-only" for="search-input">Semantic search across site</label>
+              <input id="search-input" type="search" placeholder="Semantic search… (⌘K)" autocomplete="off" aria-expanded="false" aria-controls="search-popover" aria-autocomplete="list" />
               <button type="submit">Search</button>
             </form>
             <div class="search-popover" id="search-popover" hidden>
-              <div class="search-meta" id="search-meta" aria-live="polite">Enter a query and press Search</div>
-              <div class="search-results" id="search-results"></div>
+              <div class="search-meta" id="search-meta" aria-live="polite">Semantic &amp; keyword search — current page prioritized</div>
+              <div class="search-results" id="search-results" role="listbox"></div>
               <div class="search-empty" id="search-empty" hidden>No site content matched that search.</div>
             </div>
           </div>
@@ -120,11 +118,16 @@ const path = Astro.url.pathname;
         <span class="footer-updated">Last updated {new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
       </div>
     </footer>
-    <div class="lightbox-overlay" id="lightbox-overlay">
-      <img id="lightbox-overlay-img" src="" alt="" />
+    <div class="lightbox-overlay" id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image preview">&times;</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-overlay-img" src="" alt="" />
+        <figcaption class="lightbox-caption" id="lightbox-caption" hidden></figcaption>
+      </figure>
     </div>
     <script>
       import "../scripts/site-search.js";
+      import "../scripts/entity-hovercard.js";
       import "../scripts/analytics.js";
     </script>
   </body>
@@ -134,18 +137,29 @@ const path = Astro.url.pathname;
   function setupLightbox() {
     const overlay = document.getElementById("lightbox-overlay");
     const overlayImg = document.getElementById("lightbox-overlay-img");
+    const caption = document.getElementById("lightbox-caption");
+    const closeBtn = document.getElementById("lightbox-close");
     if (!overlay || !overlayImg) return;
 
     document.querySelectorAll("main img").forEach((img) => {
       img.addEventListener("click", () => {
+        const alt = img.getAttribute("alt") || "";
         overlayImg.setAttribute("src", img.getAttribute("src") || "");
-        overlayImg.setAttribute("alt", img.getAttribute("alt") || "");
+        overlayImg.setAttribute("alt", alt);
+        if (caption) {
+          caption.textContent = alt;
+          caption.hidden = !alt.trim();
+        }
         overlay.classList.add("active");
       });
     });
 
     const close = () => overlay.classList.remove("active");
     overlay.addEventListener("click", close);
+    closeBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      close();
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") close();
     });
@@ -153,30 +167,6 @@ const path = Astro.url.pathname;
 
   setupLightbox();
   document.addEventListener("astro:page-load", setupLightbox);
-
-  function setupRibbonAutoHide() {
-    const topbar = document.getElementById("topbar");
-    if (!topbar) return;
-
-    let lastY = window.scrollY;
-
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y <= 8) {
-        topbar.classList.remove("ribbon-hidden");
-      } else if (y > lastY) {
-        topbar.classList.add("ribbon-hidden");
-      } else if (y < lastY) {
-        topbar.classList.remove("ribbon-hidden");
-      }
-      lastY = y;
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  setupRibbonAutoHide();
-  document.addEventListener("astro:page-load", setupRibbonAutoHide);
 
   function setupTimelineReveal() {
     const entries = document.querySelectorAll(".timeline .entry");
@@ -217,4 +207,66 @@ const path = Astro.url.pathname;
 
   setupTimelineReveal();
   document.addEventListener("astro:page-load", setupTimelineReveal);
+
+  function setupTopbarScroll() {
+    const topbar = document.getElementById("topbar");
+    if (!topbar) return;
+
+    let lastY = Math.max(0, window.scrollY);
+    let offset = 0;
+    let ticking = false;
+
+    const isSearchActive = () => {
+      const popover = document.getElementById("search-popover");
+      const active = document.activeElement;
+      return (
+        (popover && !popover.hidden) ||
+        (active instanceof Node && topbar.contains(active))
+      );
+    };
+
+    const applyOffset = (next) => {
+      offset = next;
+      topbar.style.transform = next === 0 ? "" : `translate3d(0, ${-next}px, 0)`;
+    };
+
+    const update = () => {
+      ticking = false;
+      const y = Math.max(0, window.scrollY);
+      const topbarH = topbar.offsetHeight || 110;
+
+      if (y <= 0 || isSearchActive()) {
+        applyOffset(0);
+        lastY = y;
+        return;
+      }
+
+      const dy = y - lastY;
+      lastY = y;
+      if (dy === 0) return;
+
+      // Clamp offset to [0, min(y, topbarH)] so scrolling near top never overshoots
+      const maxOffset = Math.min(y, topbarH);
+      const nextOffset = Math.min(maxOffset, Math.max(0, offset + dy));
+      if (nextOffset !== offset) {
+        applyOffset(nextOffset);
+      }
+    };
+
+    topbar.addEventListener("focusin", () => applyOffset(0));
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  setupTopbarScroll();
+  document.addEventListener("astro:page-load", setupTopbarScroll);
 </script>

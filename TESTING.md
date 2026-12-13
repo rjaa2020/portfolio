@@ -6,12 +6,20 @@ This directory contains comprehensive unit and integration tests for the semanti
 
 ### `search.js`
 Core search utilities module containing testable functions for:
-- **Text normalization & processing**: `normalize()`, `terms()`, `stem()`
+- **Embedding configuration**: `EMBEDDING_CONFIG` (`Xenova/bge-small-en-v1.5`, `cls` pooling, retrieval query prefix)
+- **Text normalization & processing**: `normalize()`, `terms()`, `expandTerms()`, `stem()`
 - **HTML safety**: `escapeHtml()`
 - **Highlighting**: `highlightExact()`
-- **Keyword scoring**: `keywordScore()`, `getMatchContext()`
-- **Vector operations**: `similarity()`
+- **Keyword scoring**: `keywordScore()`, `getMatchContext()`, `keywordMatchesForQuery()`
+- **Vector & hybrid ranking**: `similarity()`, `rankHybridResults()`, `rankCurrentPagePassages()`, `computeSiteTopSemanticScore()`, `normalizePageUrl()`, `groupBySection()`
 - **Content chunking**: `chunksFor()`
+
+### `search-content.js`
+Build-time discovery, structured extraction, and vector compression helpers:
+- **Zero-touch page discovery**: `discoverSitePages()`, `astroFileToRoutePath()`, `extractAstroPageMeta()`
+- **Clean prose & anchor extraction**: `extractSectionsFromAstro()`, `extractSectionsFromMarkdown()`, `slugifyHeading()`, `decodeHtmlEntities()`
+- **512-token-aware chunking**: `buildPageChunks()` (separating metadata summary chunks from clean display passages)
+- **Scale-free `Int8` base64 quantization**: `quantizeUnitVectorsToBase64()`, `decodeBase64UnitVectors()`
 
 ### `search.test.js`
 Unit tests covering individual function behavior (44 tests):
