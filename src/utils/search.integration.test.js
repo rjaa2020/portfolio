@@ -1,13 +1,23 @@
 import { describe, it, expect } from "vitest";
 import {
-  normalize,
   terms,
   stem,
   highlightExact,
   keywordScore,
   getMatchContext,
   chunksFor,
+  rankHybridResults,
+  normalizePageUrl,
+  computeSiteTopSemanticScore,
+  rankCurrentPagePassages,
 } from "./search.js";
+import {
+  extractSectionsFromAstro,
+  extractSectionsFromMarkdown,
+  buildPageChunks,
+  quantizeUnitVectorsToBase64,
+  decodeBase64UnitVectors,
+} from "./search-content.js";
 
 describe("Search Integration Tests", () => {
   describe("End-to-end search workflow", () => {
@@ -143,6 +153,118 @@ describe("Search Integration Tests", () => {
       const chunks = chunksFor(page);
       expect(chunks.length).toBe(1);
       expect(chunks[0]).toContain("Title Only");
+    });
+  });
+
+  describe("End-to-end build-to-browser hybrid search pipeline", () => {
+    it("should extract sections, quantize embeddings, decode, and rank hybrid results with section anchors", () => {
+      const dims = 8;
+      const researchAstro = `---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="AI & Decision Making Research — Rahul Jain">
+  <div class="subsection" id="hexxed">
+    <h2 class="subsection-title">Senior Thesis &amp; Hexxed</h2>
+    <p class="blurb">Players occasionally jumped from a low-reward strategy straight to a high-reward one with no gradual ramp.</p>
+  </div>
+</Layout>`;
+      const essayMd = `---
+title: "AI Thought Partners"
+---
+## The Problem
+
+![Flowchart](./ash-wiley.png)
+<span class="img-caption">Stages of insight</span>
+
+Without the **struggle of the search**, cognitive restructuring never happens.`;
+
+      const researchSections = extractSectionsFromAstro(researchAstro);
+      const essaySections = extractSectionsFromMarkdown(essayMd);
+
+      const researchPage = {
+        title: "AI & Decision Making Research",
+        description: "Research on reinforcement learning and human cognition.",
+        keywords: ["Hexxed", "reinforcement learning"],
+        tags: [],
+        url: "/portfolio/research/",
+        section: "Research",
+      };
+      const essayPage = {
+        title: "AI Thought Partners",
+        description: "AI thought partners and cognitive struggle.",
+        keywords: ["productive-struggle", "insight"],
+        tags: ["productive-struggle", "insight"],
+        url: "/portfolio/writing/ai-thought-partners/",
+        section: "Writing",
+      };
+      const musicPage = {
+        title: "Music",
+        description: "Jazz tenor saxophone and performance.",
+        keywords: ["saxophone", "jazz"],
+        tags: [],
+        url: "/portfolio/music/",
+        section: "Music",
+      };
+
+      const researchChunks = buildPageChunks(researchPage, researchSections);
+      const essayChunks = buildPageChunks(essayPage, essaySections);
+      const musicChunks = buildPageChunks(musicPage, []);
+
+      // Simulate normalized 8-dim vectors along topic axes [insight, rl, music, ...]
+      const normalizeVec = (arr) => {
+        const norm = Math.sqrt(arr.reduce((s, v) => s + v * v, 0));
+        return arr.map((v) => v / norm);
+      };
+
+      const researchVecs = researchChunks.map((_, idx) =>
+        normalizeVec(idx === 0 ? [0.6, 0.8, 0, 0, 0, 0, 0, 0] : [0.85, 0.52, 0, 0, 0, 0, 0, 0])
+      );
+      const essayVecs = essayChunks.map((_, idx) =>
+        normalizeVec(idx === 0 ? [0.7, 0.2, 0, 0.6, 0, 0, 0, 0] : [0.92, 0.2, 0, 0.3, 0, 0, 0, 0])
+      );
+      const musicVecs = musicChunks.map(() => normalizeVec([0.05, 0.05, 0.99, 0, 0, 0, 0, 0]));
+
+      const hydrate = (page, chunks, vecs) => {
+        const b64 = quantizeUnitVectorsToBase64(vecs, dims);
+        return {
+          ...page,
+          chunks: chunks.map((c) => ({ t: c.text, h: c.heading, a: c.anchor, m: c.isMetadata ? 1 : 0 })),
+          embeddings: decodeBase64UnitVectors(b64, chunks.length, dims),
+        };
+      };
+
+      const corpus = [
+        hydrate(researchPage, researchChunks, researchVecs),
+        hydrate(essayPage, essayChunks, essayVecs),
+        hydrate(musicPage, musicChunks, musicVecs),
+      ];
+
+      // Conceptual query with zero exact keyword overlap: "sudden mental breakthroughs"
+      const queryVec = normalizeVec([0.95, 0.28, 0, 0.1, 0, 0, 0, 0]);
+      const ranked = rankHybridResults(corpus, "sudden mental breakthroughs", queryVec);
+
+      expect(ranked.map((p) => p.url)).toEqual([
+        "/portfolio/writing/ai-thought-partners/",
+        "/portfolio/research/",
+      ]);
+      expect(ranked[0].semanticMatch?.anchor).toBe("#the-problem");
+      expect(ranked[0].semanticMatch?.text).not.toContain("ash-wiley.png");
+      expect(ranked[1].semanticMatch?.anchor).toBe("#hexxed");
+
+      // When the visitor is currently viewing /portfolio/research/, "On this page" pins the #hexxed passage
+      // and filters /portfolio/research/ out of the lower site-wide list so it isn't duplicated.
+      const activeUrl = normalizePageUrl("/portfolio/research");
+      const activePage = corpus.find((p) => normalizePageUrl(p.url) === activeUrl);
+      const siteTop = computeSiteTopSemanticScore(corpus, queryVec);
+      const onThisPageHits = rankCurrentPagePassages(activePage, "sudden mental breakthroughs", queryVec, {
+        siteTopSemanticScore: siteTop,
+      });
+      const otherPages = ranked.filter((p) => normalizePageUrl(p.url) !== activeUrl);
+
+      expect(onThisPageHits.length).toBe(1);
+      expect(onThisPageHits[0].heading).toBe("Senior Thesis & Hexxed");
+      expect(onThisPageHits[0].anchor).toBe("#hexxed");
+      expect(otherPages.map((p) => p.url)).toEqual(["/portfolio/writing/ai-thought-partners/"]);
     });
   });
 

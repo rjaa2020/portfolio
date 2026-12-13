@@ -5,6 +5,7 @@ export interface Props {
 }
 import { getCollection } from "astro:content";
 import { searchablePages } from "../data/search-pages.js";
+import { discoverSitePages } from "../utils/search-content.js";
 
 const {
   title = "Rahul Jain",
@@ -13,39 +14,33 @@ const {
 
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 const posts = await getCollection("writing", ({ data }) => !data.draft);
-const sectionLabels = {
-  "": "Home",
-  experience: "Experience",
-  research: "Research",
-  academic: "Academic",
-  music: "Music",
-  origins: "Origins",
-  writing: "Writing",
-  contact: "Contact",
-};
-const sectionFor = (path) => sectionLabels[path.split("/")[0]] ?? "Site";
-const sitePages = searchablePages.map(([title, path, description, keywords]) => ({
-  title,
-  description,
-  keywords,
-  tags: [],
-  body: "",
-  date: "",
-  url: base + path,
-  fetchUrl: base + path,
-  section: sectionFor(path),
-}));
+const rawAstroFiles = import.meta.glob("/src/pages/**/*.astro", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const sitePages = discoverSitePages(rawAstroFiles, searchablePages, base).map(
+  ({ title, description, keywords, tags, date, url, section }) => ({
+    title,
+    description,
+    keywords,
+    tags,
+    date,
+    url,
+    section,
+  })
+);
 const writingIndex = posts.map((post) => ({
   title: post.data.title,
   description: post.data.description,
   keywords: post.data.tags ?? [],
   tags: post.data.tags ?? [],
-  body: post.body,
   date: post.data.pubDate.toISOString(),
   url: base + "writing/" + post.slug + "/",
   section: "Writing",
 }));
 const serializedSearchIndex = JSON.stringify([...sitePages, ...writingIndex]).replace(/</g, "\\u003c");
+const searchEndpoint = base + "search-index.json";
 const nav = [
   { href: "", label: "Home" },
   { href: "experience/", label: "Experience" },
@@ -89,14 +84,14 @@ const path = Astro.url.pathname;
         <div class="header-row">
           <a href={base} class="name">Rahul Jain</a>
           <div class="site-search">
-            <form class="search-form" id="search-form" role="search" data-search-index={serializedSearchIndex}>
-              <label class="sr-only" for="search-input">Search site</label>
-              <input id="search-input" type="search" placeholder="Search site..." autocomplete="off" />
+            <form class="search-form" id="search-form" role="search" data-search-index={serializedSearchIndex} data-search-endpoint={searchEndpoint}>
+              <label class="sr-only" for="search-input">Semantic search across site</label>
+              <input id="search-input" type="search" placeholder="Semantic search… (⌘K)" autocomplete="off" aria-expanded="false" aria-controls="search-popover" aria-autocomplete="list" />
               <button type="submit">Search</button>
             </form>
             <div class="search-popover" id="search-popover" hidden>
-              <div class="search-meta" id="search-meta" aria-live="polite">Enter a query and press Search</div>
-              <div class="search-results" id="search-results"></div>
+              <div class="search-meta" id="search-meta" aria-live="polite">Semantic &amp; keyword search — current page prioritized</div>
+              <div class="search-results" id="search-results" role="listbox"></div>
               <div class="search-empty" id="search-empty" hidden>No site content matched that search.</div>
             </div>
           </div>
@@ -153,30 +148,6 @@ const path = Astro.url.pathname;
 
   setupLightbox();
   document.addEventListener("astro:page-load", setupLightbox);
-
-  function setupRibbonAutoHide() {
-    const topbar = document.getElementById("topbar");
-    if (!topbar) return;
-
-    let lastY = window.scrollY;
-
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y <= 8) {
-        topbar.classList.remove("ribbon-hidden");
-      } else if (y > lastY) {
-        topbar.classList.add("ribbon-hidden");
-      } else if (y < lastY) {
-        topbar.classList.remove("ribbon-hidden");
-      }
-      lastY = y;
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  setupRibbonAutoHide();
-  document.addEventListener("astro:page-load", setupRibbonAutoHide);
 
   function setupTimelineReveal() {
     const entries = document.querySelectorAll(".timeline .entry");

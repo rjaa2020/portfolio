@@ -14,9 +14,7 @@ tags: ["ml", "data"]
 
 Everything below the frontmatter is the post body, written in Markdown.
 
-It will automatically appear at `/writing/my-post/` and in the list at `/writing/`, sorted
-newest first. Add `draft: true` to the frontmatter to keep a post out of the published list
-while you're still working on it.
+It will automatically appear at `/writing/my-post/` and be indexed into the site's hybrid keyword + semantic search (`search-index.json`) on `npm run dev` and `npm run build` (including `##` / `###` section deep-links). Add `draft: true` to the frontmatter to keep a post out of the published build and search index while you're still working on it.
 
 Do not put any other files (README, notes, etc.) directly inside `src/content/writing/` —
 Astro treats every `.md` file in that folder as a post and will fail to build if one is
