@@ -20,6 +20,23 @@ const base = getBase();
     <Image class="page-photo" src={hexxedTalk} alt="Rahul Jain presenting Hexxed research at the International Symposium on the Mathematics of Neuroscience, Rhodes, Greece" width={900} height={501} style="max-width:600px;" />
 
     <section>
+      <div class="subsection" id="research-focus">
+        <h2 class="subsection-title">Research Focus &amp; Collaboration</h2>
+        <p class="blurb">
+          <strong>Core Intellectual Focus:</strong> Studying how biological and artificial neural
+          networks organize, store, and retrieve information — focusing on memory circuits, brain
+          architecture, internal representations, and cognitive algorithms rather than sensory perception.
+        </p>
+        <p class="blurb">
+          <strong>How I Collaborate:</strong> Alongside my full-time Forward Deployed Engineer role
+          (working East Coast hours, available afternoons and evenings PT in Berkeley), I partner
+          part-time with computational cognitive science and NeuroAI labs on experimental pipelines,
+          cognitive and neural modeling, and evaluation harnesses — bringing prior experience as a
+          Pomona Computational Neuroscience Teaching Assistant (NEUR125 &amp; NEUR133) and
+          undergraduate lab lead with zero funding or advising overhead.
+        </p>
+      </div>
+
       {researchEntries.map((item) => (
         <div class="subsection" id={item.anchor}>
           <h2 class="subsection-title" set:html={item.titleHtml ?? item.title} />
@@ -28,6 +45,12 @@ const base = getBase();
             <div class="entry-head" style="margin-bottom:4px;">
               <div><span class="entry-role">{item.role}</span></div>
               <div class="entry-date">{item.date}</div>
+            </div>
+          )}
+
+          {item.abstractHtml && (
+            <div class="abstract-quote">
+              <p set:html={renderRichText(item.abstractHtml, base)} />
             </div>
           )}
 
@@ -67,6 +90,34 @@ const base = getBase();
           )}
         </div>
       ))}
+
+      <div class="subsection" id="research-bridges">
+        <h2 class="subsection-title">Systems &amp; Evaluation Parallels</h2>
+        <p class="blurb">
+          <strong>Deterministic Structure vs. Neural Inference:</strong> In <a href={base + "experience/"}>Mizen</a>,
+          deterministic JSON-LD schema enforcement is paired with a Llama 3.3-70B fallback across 1,000+ noisy
+          sources — the same structural-prior vs. statistical-inference tradeoff that shows up in
+          messy hospital CSV schema inference and human-vs-RL task modeling.
+        </p>
+        <p class="blurb">
+          <strong>Evaluation Harnesses &amp; Boundary Guarantees:</strong> Scoring agent-versus-human
+          behavioral divergence across 10,000+ trajectories at Keck parallels building deterministic
+          red-team evaluation gates for reversible PHI tokenization under strict zero-leakage
+          constraints (see <a href={base + "experience/"}>Full Experience</a>).
+        </p>
+      </div>
+
+      <div class="subsection" id="research-stack">
+        <h2 class="subsection-title">Lab-Relevant Technical Stack</h2>
+        <dl class="skills-grid">
+          <dt>Modeling &amp; Analysis</dt>
+          <dd>PyTorch, Representational Analysis / PCA, Reinforcement Learning (TD-Q, Dyna-Q, SARSA), Sequence Modeling (RNNs — see <a href={base + "experience/"}>Modern Venture Partners &amp; Medley Vox</a>)</dd>
+          <dt>Evaluation &amp; Pipelines</dt>
+          <dd>RL &amp; LLM Evaluation Harnesses (OpenAI Gym, Neuro-Nav), Large-Scale Behavioral &amp; Telemetry Data Pipelines</dd>
+          <dt>Languages &amp; Data</dt>
+          <dd>Python, SQL (PostgreSQL), R, Pandas, NumPy</dd>
+        </dl>
+      </div>
 
       <div class="subsection">
         <h2 class="subsection-title">Publications &amp; Presentations</h2>

@@ -101,7 +101,7 @@ describe("Career & Origins Single Source of Truth", () => {
   });
 
   it("validates academic, music, and research entries", () => {
-    expect(academicEntries.length).toBe(5);
+    expect(academicEntries.length).toBe(6);
     expect(musicEntries.length).toBe(4);
     expect(researchEntries.length).toBe(4);
     expect(publications.length).toBe(4);

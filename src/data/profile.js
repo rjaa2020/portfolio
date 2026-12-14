@@ -11,7 +11,7 @@ export const profile = {
   defaultDescription:
     "Rahul Jain — Forward Deployed Engineer at Shields Health Solutions. Production AI, automation, and HIPAA/ITAR-compliant data platforms for regulated enterprise operations.",
   contactBlurb:
-    "Based in Seattle, WA. Open to conversations about strategy & analytics roles, data platforms, and applied ML.",
+    "Open to exchanging notes on applied AI in regulated environments, data platforms, and part-time research collaborations in computational cognitive science & NeuroAI.",
   email: "rjaa2024@gmail.com",
   links: {
     email: "mailto:rjaa2024@gmail.com",

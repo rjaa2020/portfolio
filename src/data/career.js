@@ -624,7 +624,7 @@ export const academicEntries = [
     metaLine: "Claremont, CA · Cumulative GPA 3.7, Data Science GPA 3.9",
     careerTags: ["ai-ml", "data", "research"],
     descHtml:
-      "Coursework: Machine Learning, Data Mining, Applied Algorithms, Statistics, Linear Algebra, Neural Network Dynamics.",
+      "Coursework: Machine Learning, Data Mining, Applied Algorithms, Computational Neuroscience, Minds, Brains &amp; Programs, Statistics, Linear Algebra, Neural Network Dynamics.<br>Grants &amp; Honors: Randall-Lewis Center for Innovation and Entrepreneurship (RLCIE) Fellow, Pomona College Faculty-Sponsored Student Travel Grant, President's Student Travel Grant.",
   },
   {
     id: "rlcie-fellow",
@@ -636,6 +636,17 @@ export const academicEntries = [
     careerTags: ["leadership", "consulting"],
     descHtml:
       "A cross-registration designation open to students across the Claremont Colleges who engage substantially with RLCIE's experiential entrepreneurship programs. Earned by completing the program's academic coursework requirement, using my senior thesis to satisfy the capstone requirement, and completing the required entrepreneurship workshops.",
+  },
+  {
+    id: "pomona-ta-academic",
+    title: "Teaching Assistant & CS Tutor",
+    org: "Pomona College",
+    orgUrl: "https://www.pomona.edu/",
+    date: "2022 – 2024",
+    metaLine: "Claremont, CA · Computer Science & Neuroscience",
+    careerTags: ["leadership", "research"],
+    descHtml:
+      "<strong>TA — NEUR125: Minds, Brains, and Programs</strong> (Spring 2024): Interdisciplinary CS, Neuroscience, and Philosophy course on the building blocks of intelligence; contributed to curriculum development, grading, weekly mentoring sessions, and 15-student lab instruction.<br><strong>TA — NEUR133: Introduction to Computational Neuroscience</strong> (Fall 2022): Neural data analysis, neural activity modeling, and time-delayed feedback control mechanisms; led grading, mentoring sessions, and 18-student lab instruction.<br><strong>Tutor — CS004: Intro to Computer Science for Non-Majors</strong> (Spring 2022): Taught Python fundamentals (recursion, list comprehensions, 2D arrays); tutored students averaged 93% on the final project.",
   },
   {
     id: "ait-budapest",
@@ -697,6 +708,49 @@ export const musicEntries = [
 
 export const researchEntries = [
   {
+    id: "allen-institute",
+    anchor: "allen-institute",
+    title: "Allen Institute — Mihalas Lab",
+    titleHtml:
+      'Allen Institute — <a href="https://alleninstitute.org/person/stefan-mihalas" target="_blank" rel="noopener">Mihalas Lab</a>',
+    role: "Active Research Collaborator",
+    date: "Jul 2026 – Present",
+    careerTags: ["research", "ai-ml"],
+    blurbHtml:
+      "Studying memory, retrieval, and internal representations in predictive neural networks: I'm contributing to a computational framework unifying biologically-inspired predictive networks with attention-based memory mechanisms to model how circuits encode and retrieve working memory over time. Specifically, I'm investigating how heterogeneous per-synapse learning rates — different parts of a network learning at different speeds, closer to biological synapses — shape what a network retains and prioritizes from recent experience. Theoretical predictions have been validated across <strong>16 complex sequential decision-making tasks</strong>, with a paper in preparation.",
+  },
+  {
+    id: "hexxed",
+    anchor: "hexxed",
+    title: "Pomona College Senior Thesis & Hexxed (W.M. Keck Science Center)",
+    role: "Senior Thesis (2024) & Mathematics of Neuroscience Symposium (Rhodes, Greece, 2023)",
+    date: "2021 – 2024",
+    careerTags: ["research", "ai-ml", "data"],
+    abstractHtml:
+      '<strong>Abstract — <em>Machine Reinforcement Learning and Representational Alignment to Human Cognition</em> (Pomona College Senior Thesis, Sept 2023 – May 2024, advised by Dr. Joseph Osborn):</strong> How do biological learners solve NP-hard sequential problems without exhaustive search? Building on longitudinal data from <a href="https://www.hexxed.io" target="_blank" rel="noopener">Hexxed</a> in Dr. Gautam Agarwal\'s Computational Neuroscience Lab at the W.M. Keck Science Center (Dec 2021 – Aug 2023; <strong>10,000+ players</strong>, <strong>125,000+ playthroughs</strong>, <strong>2.5M+ actions</strong>) and presented as <em>You Got Hexxed: Persistence during Complex Skill Learning</em> at the <a href="https://www.neuromonster.org/nm2023" target="_blank" rel="noopener">International Symposium on the Mathematics of Neuroscience</a> (Rhodes, Greece, Sept 2023), this work pairs an OpenAI Gym / <a href="https://github.com/awjuliani/neuro-nav" target="_blank" rel="noopener">Neuro-Nav Toolkit</a> evaluation harness benchmarking 6 RL agents (including TD-Q, Dyna-Q, and SARSA) on a 44-state MDP against human skill acquisition on an NP-hard Knapsack-structured task.',
+    introHtml:
+      "At Keck (Lead Undergraduate Developer &amp; Research Assistant), I built decision-making pipelines across 10,000+ players — extracting the top 20 strategies, constructing trial-to-trial (<em>t</em> &rarr; <em>t</em>+1) strategy transition matrices, visualizing lifetime strategy trajectories, and modeling mean reaction time vs. winning/quitting in <em>Effect of Time Off-task on Learning and Creative Thinking</em> (Summer '22). Three behavioral signatures separated human learners from ANN and RL baselines:",
+    findings: [
+      {
+        term: "Picky",
+        def: "Players relied on a narrow, preferred set of strategies rather than exploring the full space of options — a simplification that speeds up decisions at the cost of global optimality.",
+      },
+      {
+        term: "Sticky",
+        def: "Players repeated a strategy well past diminishing returns — and in Summer '23 ANN-vs-human comparisons, winning humans exhibited structured repetition and persistence where ANNs did not.",
+      },
+      {
+        term: "Leaps of insight",
+        def: "Players jumped discontinuously from low-reward strategies straight to high-reward ones with no gradual ramp, unlike incremental value-updating agents.",
+      },
+    ],
+    bodyParagraphs: [
+      'Rather than relying on off-the-shelf benchmarks, I designed the custom behavioral divergence metrics scoring agent-versus-human trajectories (exploration, persistence, and learning curves) and applied <strong>dimensionality reduction / representational analysis (PCA)</strong> to compare internal representations against human learners. In the <a href="https://github.com/awjuliani/neuro-nav" target="_blank" rel="noopener">Neuro-Nav</a> / OpenAI Gym harness, model-based <strong>Dyna-Q</strong> came closest to human performance by simulating from an internal model, yet incremental RL update rules converged on local optima and failed to reproduce discrete representational restructuring ("leaps of insight") without external stochasticity. Findings were also presented at <a href="https://consciousness.arizona.edu/science-consciousness-conference" target="_blank" rel="noopener">The Science of Consciousness Conference</a> (2024).',
+    ],
+    pdfHref: "{{base}}files/hexxed-senior-thesis-excerpt.pdf",
+    pdfLabel: "Thesis excerpt (PDF): Evaluating Reinforcement Learning Agents in Hexxed Game Using Neuro-Nav Toolkit",
+  },
+  {
     id: "computational-foundations",
     title: "Computational Foundations of Human Thought",
     role: "Independent Working Paper",
@@ -706,48 +760,6 @@ export const researchEntries = [
     linkLabel: "Read the abstract and sources",
     blurbHtml:
       'An ongoing literature synthesis proposing a two-level framework for expert cognition: stable, high-confidence "world-level" beliefs about how a domain works, coordinated with fast-updating "interaction-level" models of the current situation. The working claim is that the gap between human and machine learning may come down to what\'s being optimized for — instance-level prediction versus concept-level restructuring — drawing on work spanning cognitive science, reinforcement learning, neuroscience, and linguistics.',
-  },
-  {
-    id: "allen-institute",
-    anchor: "allen-institute",
-    title: "Research: Allen Institute (Mihalas Lab)",
-    titleHtml:
-      'Research: <a href="https://alleninstitute.org/person/stefan-mihalas" target="_blank" rel="noopener">Allen Institute (Mihalas Lab)</a>',
-    role: "Research Collaborator",
-    date: "Jul 2026 – Present",
-    careerTags: ["research", "ai-ml"],
-    blurbHtml:
-      "Continuing the same thread from Hexxed and my senior thesis, now on the mechanistic side: I'm contributing to a computational framework unifying biologically-inspired predictive neural networks with attention-based memory mechanisms, studying how networks encode and retrieve working memory over time. Specifically, I'm looking at how heterogeneous per-synapse learning rates — different parts of a network learning at different speeds, closer to how biological synapses work — change what a network retains and prioritizes from recent experience, and whether that gets a model any closer to the flexibility biological memory shows. The theoretical predictions have been validated across <strong>16 complex sequential decision-making tasks</strong>, and a paper is in preparation.",
-  },
-  {
-    id: "hexxed",
-    anchor: "hexxed",
-    title: "Senior Thesis & Hexxed",
-    role: "Senior Thesis",
-    date: "April 2024",
-    careerTags: ["research", "ai-ml", "data"],
-    introHtml:
-      "My senior thesis, <em>Evaluating Reinforcement Learning Agents in Hexxed Game Using Neuro-Nav Toolkit</em> asks whether reinforcement-learning agents can serve as a meaningful baseline for understanding how humans solve genuinely hard problems. Hexxed — a mobile strategy game built in-house at the W.M. Keck Science Center — is structurally a version of the <strong>Knapsack Problem, a classic NP-hard optimization task</strong>. Using data from <strong>10,000+ players and 2.5 million+ in-game actions</strong>, three consistent patterns emerged in how humans approached it:",
-    findings: [
-      {
-        term: "Picky",
-        def: "Players relied on a narrow, preferred set of strategies rather than exploring the full space of options — a simplification that speeds up decisions but can miss better solutions.",
-      },
-      {
-        term: "Sticky",
-        def: "Players kept repeating a strategy well past the point of diminishing returns — and, counter to the obvious assumption, that persistence wasn't a sign of poor performance. Players who stuck with a strategy on their first attempts were more likely to beat the level quickly; the less successful players were the ones more willing to abandon a strategy and explore.",
-      },
-      {
-        term: "Leaps of insight",
-        def: "Players occasionally jumped from a low-reward strategy straight to a high-reward one with no gradual ramp — a discontinuity that doesn't show up in agents that update incrementally.",
-      },
-    ],
-    bodyParagraphs: [
-      'To compare this against machine learning, I represented Hexxed as a 44-state Markov Decision Process using the open-source <a href="https://github.com/awjuliani/neuro-nav" target="_blank" rel="noopener">Neuro-Nav Toolkit</a>, then ran three classic reinforcement-learning algorithms against it — TD-Q, Dyna-Q, and SARSA — each representing a different family of learning strategy (pure trial-and-error, model-based simulation, and on-policy learning, respectively). Dyna-Q, which builds and simulates from an internal model of the environment, <strong>came closest to human performance</strong> — plausibly because it\'s the most structurally similar to how humans seem to build and test mental models. But none of the three reproduced the sudden leaps of insight or the immediate coupling between early persistence and success that showed up in the human data — evidence that whatever humans are doing to solve a task like this <strong>isn\'t just a faster version of the same optimization process</strong>.',
-      'I presented these findings at the <a href="https://www.neuromonster.org/nm2023" target="_blank" rel="noopener">International Symposium on the Mathematics of Neuroscience</a> in Rhodes, Greece, and again at the <a href="https://consciousness.arizona.edu/science-consciousness-conference" target="_blank" rel="noopener">Science of Consciousness Conference</a>.',
-    ],
-    pdfHref: "{{base}}files/hexxed-senior-thesis-excerpt.pdf",
-    pdfLabel: "Read an excerpt of the thesis (PDF)",
   },
   {
     id: "ai-thought-partners",
