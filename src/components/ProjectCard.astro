@@ -1,0 +1,33 @@
+---
+import { withBase } from "../utils/url.js";
+import { renderRichText } from "../data/career.js";
+
+export interface Props {
+  project: any;
+  mode?: "card" | "list-item";
+  base?: string;
+}
+
+const { project, mode = "card", base = withBase("") } = Astro.props;
+const resolved = project.resolved ?? {};
+const html = renderRichText(resolved.html ?? "", base);
+const dataTags = (project.careerTags ?? []).join(",");
+---
+{mode === "card" ? (
+  <div class="project-card" data-tags={dataTags}>
+    <div class="project-title">
+      <span>{project.title}</span>
+      <span class="project-date">{project.date}</span>
+    </div>
+    <p class="project-desc" set:html={html} />
+    <div class="tag-row">
+      {(project.tags ?? []).map((tag: { label: string; variant: string }) => (
+        <span class={`tag tag--${tag.variant}`}>{tag.label}</span>
+      ))}
+    </div>
+  </div>
+) : (
+  <li data-tags={dataTags}>
+    <strong>{project.title}</strong> ({project.date}) — <Fragment set:html={html} />
+  </li>
+)}

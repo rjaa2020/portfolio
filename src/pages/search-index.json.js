@@ -1,8 +1,6 @@
-import { getCollection } from "astro:content";
-import { searchablePages } from "../data/search-pages.js";
 import { EMBEDDING_CONFIG } from "../utils/search.js";
+import { getSiteSearchData } from "../utils/site-pages.js";
 import {
-  discoverSitePages,
   extractSectionsFromAstro,
   extractSectionsFromMarkdown,
   buildPageChunks,
@@ -41,22 +39,14 @@ async function embedPassageText(embedder, embedText) {
 }
 
 export async function GET() {
-  const base = import.meta.env.BASE_URL.endsWith("/")
-    ? import.meta.env.BASE_URL
-    : `${import.meta.env.BASE_URL}/`;
-
-  const rawAstroFiles = import.meta.glob("/src/pages/**/*.astro", {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  });
-
-  const discoveredSitePages = discoverSitePages(rawAstroFiles, searchablePages, base);
-  const posts = await getCollection("writing", ({ data }) => !data.draft);
+  const { base, sitePages, posts, careerSectionsByPath } = await getSiteSearchData(
+    import.meta.env.BASE_URL
+  );
 
   const rawEntries = [
-    ...discoveredSitePages.map((page) => {
-      const sections = extractSectionsFromAstro(page.rawSource);
+    ...sitePages.map((page) => {
+      const astroSections = extractSectionsFromAstro(page.rawSource);
+      const dataSections = careerSectionsByPath.get(page.path) ?? [];
       return {
         title: page.title,
         description: page.description,
@@ -65,7 +55,7 @@ export async function GET() {
         date: page.date,
         url: page.url,
         section: page.section,
-        sections,
+        sections: [...astroSections, ...dataSections],
       };
     }),
     ...posts.map((post) => {

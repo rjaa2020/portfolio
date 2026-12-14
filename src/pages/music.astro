@@ -5,7 +5,10 @@ import { Image } from "astro:assets";
 import saxSolo from "../assets/images/rahul-saxophone.jpg";
 import saxBand from "../assets/images/rahul-saxophone-band.jpg";
 import saxGroup from "../assets/images/rahul-saxophone-group.jpg";
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+import { musicEntries, renderRichText } from "../data/career.js";
+import { getBase } from "../utils/url.js";
+
+const base = getBase();
 ---
 <Layout title="Music — Rahul Jain">
   <div class="wrap">
@@ -18,22 +21,24 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     </div>
 
     <section>
-      <div class="entry">
-        <div class="entry-head"><div class="entry-role">The Maple Leaves</div><div class="entry-date">Winter 2025</div></div>
-        <p class="project-desc">Tenor saxophonist in this five-piece combo through the <a href="https://www.seattlejazzacademy.com/teachers/conner-helms" target="_blank" rel="noopener">Seattle Jazz Academy<Icon name="external" /></a>, led by Conner Helms.</p>
-      </div>
-      <div class="entry">
-        <div class="entry-head"><div class="entry-role">Reading Days</div><div class="entry-date">Spring 2024</div></div>
-        <p class="project-desc">Bandleader for this jazz quintet, merging artistic direction with the logistical management of running a band — bookings, rehearsals, and keeping five people's schedules aligned.</p>
-      </div>
-      <div class="entry">
-        <div class="entry-head"><div class="entry-role"><a href="https://www.seattlejazzed.org/" target="_blank" rel="noopener">Seattle JazzED<Icon name="external" /></a></div><div class="entry-date">2018&ndash;2020</div></div>
-        <p class="project-desc">"Jazz Ambassador," mentoring middle-school students and leading daily sectionals to build technical musicianship — my first experience leading and teaching musicians rather than just playing alongside them.</p>
-      </div>
-      <div class="entry">
-        <div class="entry-head"><div class="entry-role">Bellevue High School Jazz Ensemble I &amp; Wind Ensemble</div><div class="entry-date">2016&ndash;2020</div></div>
-        <p class="project-desc"><strong>Lead tenor saxophonist and section leader</strong> across both ensembles, managing rehearsal schedules and driving unity across the group.</p>
-      </div>
+      {musicEntries.map((item) => (
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-role">
+              {item.url ? (
+                <a href={item.url} target="_blank" rel="noopener">
+                  {item.title}
+                  <Icon name="external" />
+                </a>
+              ) : (
+                item.title
+              )}
+            </div>
+            <div class="entry-date">{item.date}</div>
+          </div>
+          <p class="project-desc" set:html={renderRichText(item.descHtml, base)} />
+        </div>
+      ))}
       <p class="blurb" style="margin-top:20px;">
         I keep coming back to the same idea in both jazz and in my technical work: <strong>real creativity shows
         up inside constraints</strong> — a chord structure, a data schema, a client's actual budget — not in

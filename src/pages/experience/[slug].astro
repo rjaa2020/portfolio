@@ -1,0 +1,68 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import { experiences, renderRichText } from "../../data/career.js";
+import { getBase, withBase } from "../../utils/url.js";
+
+export function getStaticPaths() {
+  return experiences
+    .filter((entry) => entry.slug && entry.variants?.detail)
+    .map((entry) => ({
+      params: { slug: entry.slug },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const base = getBase();
+const detail = entry.variants.detail;
+const isOrgHeading = entry.org === entry.role;
+---
+<Layout title={detail.pageTitle ?? `${entry.role} — Rahul Jain`} description={detail.description}>
+  <div class="wrap">
+    <a class="back-link" href={withBase("experience/")}>&larr; Experience</a>
+    <h1 class="page-title">
+      {isOrgHeading && entry.orgUrl ? (
+        <a href={entry.orgUrl} target="_blank" rel="noopener">
+          {entry.role}
+          <Icon name="external" />
+        </a>
+      ) : (
+        entry.role
+      )}
+    </h1>
+
+    {detail.ledeHtml ? (
+      <p class="page-lede" set:html={renderRichText(detail.ledeHtml, base)} />
+    ) : (
+      <p class="page-lede">{detail.lede}</p>
+    )}
+
+    <section>
+      {detail.introHtml && (
+        <p class="blurb" set:html={renderRichText(detail.introHtml, base)} />
+      )}
+
+      {(detail.subEntries ?? []).map((sub: { titleHtml: string; descHtml: string }) => (
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-role" set:html={renderRichText(sub.titleHtml, base)} />
+          </div>
+          <p class="project-desc" set:html={renderRichText(sub.descHtml, base)} />
+        </div>
+      ))}
+
+      {(detail.bullets ?? []).length > 0 && (
+        <ul>
+          {detail.bullets.map((bullet: string) => (
+            <li set:html={renderRichText(bullet, base)} />
+          ))}
+        </ul>
+      )}
+
+      {detail.closingHtml && (
+        <p class="blurb" set:html={renderRichText(detail.closingHtml, base)} />
+      )}
+    </section>
+  </div>
+</Layout>

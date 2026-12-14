@@ -3,23 +3,16 @@ export interface Props {
   title?: string;
   description?: string;
 }
-import { getCollection } from "astro:content";
-import { searchablePages } from "../data/search-pages.js";
-import { discoverSitePages } from "../utils/search-content.js";
+import { profile } from "../data/profile.js";
+import { getSiteSearchData } from "../utils/site-pages.js";
 
 const {
-  title = "Rahul Jain",
-  description = "Rahul Jain — Forward Deployed Engineer at Shields Health Solutions. Production AI, automation, and HIPAA/ITAR-compliant data platforms for regulated enterprise operations.",
+  title = profile.name,
+  description = profile.defaultDescription,
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
-const posts = await getCollection("writing", ({ data }) => !data.draft);
-const rawAstroFiles = import.meta.glob("/src/pages/**/*.astro", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
-const sitePages = discoverSitePages(rawAstroFiles, searchablePages, base).map(
+const { base, sitePages: rawSitePages, posts } = await getSiteSearchData(import.meta.env.BASE_URL);
+const sitePages = rawSitePages.map(
   ({ title, description, keywords, tags, date, url, section }) => ({
     title,
     description,
@@ -72,11 +65,11 @@ const path = Astro.url.pathname;
       <div class="top-ribbon" id="top-ribbon">
         <div class="top-ribbon-clip">
           <div class="wrap top-ribbon-inner">
-            <span>US Citizen</span>
+            <span>{profile.citizenship}</span>
             <span class="top-ribbon-sep">&middot;</span>
-            <a href="mailto:rjaa2024@gmail.com">rjaa2024@gmail.com</a>
+            <a href={profile.links.email}>{profile.email}</a>
             <span class="top-ribbon-sep">&middot;</span>
-            <a href="https://linkedin.com/in/rahulj24" target="_blank" rel="noopener">LinkedIn</a>
+            <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
             <span class="top-ribbon-sep">&middot;</span>
             <a href="https://github.com/rjaa2020" target="_blank" rel="noopener">GitHub</a>
           </div>
@@ -109,6 +102,7 @@ const path = Astro.url.pathname;
       </div>
       </header>
     </div>
+    <div class="topbar-spacer" id="topbar-spacer" aria-hidden="true"></div>
     <main>
       <slot />
     </main>
@@ -210,14 +204,34 @@ const path = Astro.url.pathname;
 
   function setupTopbarScroll() {
     const topbar = document.getElementById("topbar");
+    const spacer = document.getElementById("topbar-spacer");
     if (!topbar) return;
 
+    const popover = document.getElementById("search-popover");
+    let topbarH = topbar.offsetHeight || 118;
+    if (spacer) spacer.style.height = `${topbarH}px`;
+
+    const syncHeight = () => {
+      const nextH = topbar.offsetHeight;
+      if (nextH > 0 && nextH !== topbarH) {
+        topbarH = nextH;
+        if (spacer) spacer.style.height = `${topbarH}px`;
+      }
+    };
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(syncHeight).observe(topbar);
+    } else {
+      window.addEventListener("resize", syncHeight, { passive: true });
+    }
+
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
     let lastY = Math.max(0, window.scrollY);
+    let anchorY = lastY;
     let offset = 0;
-    let ticking = false;
+    let isHidden = false;
 
     const isSearchActive = () => {
-      const popover = document.getElementById("search-popover");
       const active = document.activeElement;
       return (
         (popover && !popover.hidden) ||
@@ -226,14 +240,47 @@ const path = Astro.url.pathname;
     };
 
     const applyOffset = (next) => {
+      if (next === offset) return;
       offset = next;
-      topbar.style.transform = next === 0 ? "" : `translate3d(0, ${-next}px, 0)`;
+      topbar.style.transform = next === 0 ? "translate3d(0, 0, 0)" : `translate3d(0, ${-next}px, 0)`;
     };
 
-    const update = () => {
-      ticking = false;
+    const setHidden = (next) => {
+      if (isHidden === next) return;
+      isHidden = next;
+      topbar.classList.toggle("is-hidden", next);
+    };
+
+    if (isCoarsePointer) {
+      topbar.classList.add("topbar--animated");
+      topbar.style.transform = "";
+    }
+
+    const onScroll = () => {
       const y = Math.max(0, window.scrollY);
-      const topbarH = topbar.offsetHeight || 110;
+
+      if (isCoarsePointer) {
+        if (y <= 12 || isSearchActive()) {
+          setHidden(false);
+          lastY = y;
+          anchorY = y;
+          return;
+        }
+        const deltaFromLast = y - lastY;
+        if ((deltaFromLast > 0 && anchorY > lastY) || (deltaFromLast < 0 && anchorY < lastY)) {
+          anchorY = lastY;
+        }
+        const deltaFromAnchor = y - anchorY;
+        if (!isHidden && deltaFromAnchor > Math.max(56, topbarH * 0.45) && y > topbarH + 20) {
+          setHidden(true);
+          anchorY = y;
+        } else if (isHidden && deltaFromAnchor < -16) {
+          setHidden(false);
+          anchorY = y;
+        }
+        lastY = y;
+        return;
+      }
 
       if (y <= 0 || isSearchActive()) {
         applyOffset(0);
@@ -245,26 +292,16 @@ const path = Astro.url.pathname;
       lastY = y;
       if (dy === 0) return;
 
-      // Clamp offset to [0, min(y, topbarH)] so scrolling near top never overshoots
       const maxOffset = Math.min(y, topbarH);
       const nextOffset = Math.min(maxOffset, Math.max(0, offset + dy));
-      if (nextOffset !== offset) {
-        applyOffset(nextOffset);
-      }
+      applyOffset(nextOffset);
     };
 
-    topbar.addEventListener("focusin", () => applyOffset(0));
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
-        }
-      },
-      { passive: true }
-    );
+    topbar.addEventListener("focusin", () => {
+      if (isCoarsePointer) setHidden(false);
+      else applyOffset(0);
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   setupTopbarScroll();

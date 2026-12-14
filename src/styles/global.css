@@ -48,11 +48,32 @@ a:hover { text-decoration: underline; }
 }
 
 .topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
   background: var(--bg);
   will-change: transform;
+}
+.topbar.topbar--animated {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.topbar.topbar--animated.is-hidden {
+  transform: translate3d(0, -100%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar.topbar--animated {
+    transition: none;
+  }
+}
+.topbar-spacer {
+  height: 118px;
+}
+@media (max-width: 520px) {
+  .topbar-spacer {
+    height: 152px;
+  }
 }
 
 header.site-header {
@@ -119,7 +140,11 @@ a.name:hover {
 .site-header .search-form input {
   width: 100%;
   padding: 7px 10px;
-  font-size: 14px;
+  font-size: 14.5px;
+}
+.site-header .search-form input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
 }
 
 .site-header .search-form button {
@@ -699,6 +724,46 @@ footer {
 
   .site-search {
     width: 100%;
+  }
+
+  .site-header .search-form input {
+    padding: 9px 12px;
+    font-size: 16px;
+  }
+
+  .site-header .search-form button {
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .search-popover {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 60vh;
+    padding: 0 14px 12px;
+  }
+
+  .search-popover .search-meta {
+    margin: 0 -14px 4px;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .search-popover .search-in-page-heading {
+    font-size: 15px;
+  }
+
+  .search-popover .search-in-page-snippet,
+  .search-popover .post-list-desc,
+  .search-popover .search-match {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .search-popover .search-result-header {
+    flex-wrap: wrap;
+    gap: 4px 10px;
   }
 
   .skills-grid {
@@ -1565,4 +1630,36 @@ a:hover .entity-trigger {
   .highlight-strip {
     grid-template-columns: 1fr;
   }
+}
+
+.career-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.career-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.career-tab:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.career-tab.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
 }
