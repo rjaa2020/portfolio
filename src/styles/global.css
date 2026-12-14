@@ -1631,3 +1631,35 @@ a:hover .entity-trigger {
     grid-template-columns: 1fr;
   }
 }
+
+.career-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.career-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.career-tab:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.career-tab.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}

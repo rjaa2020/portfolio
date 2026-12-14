@@ -1,0 +1,62 @@
+---
+import Icon from "./Icon.astro";
+import { withBase } from "../utils/url.js";
+import { renderRichText } from "../data/career.js";
+
+export interface Props {
+  entry: any;
+  base?: string;
+}
+
+const { entry, base = withBase("") } = Astro.props;
+const resolved = entry.resolved ?? {};
+const bullets = resolved.bullets ?? [];
+const showMetaNote = Boolean(resolved.showMetaNote && entry.metaNote);
+const metaLine = showMetaNote ? `${entry.location} · ${entry.metaNote}` : entry.location;
+const roleLabel = entry.role;
+const showOrg = entry.org && entry.org !== entry.role;
+---
+<div class="entry" data-tags={(entry.careerTags ?? []).join(",")}>
+  <span class:list={["timeline-node", { "timeline-node--current": entry.current }]} aria-hidden="true">
+    <Icon name={entry.icon} size={15} />
+  </span>
+  <div class="entry-head">
+    <div>
+      <span class="entry-role">
+        {entry.detailPath ? (
+          <a href={withBase(entry.detailPath)}>{roleLabel}</a>
+        ) : (
+          roleLabel
+        )}
+      </span>
+      {showOrg && (
+        <>
+          {" "}
+          <span class="entry-org">
+            ·{" "}
+            {entry.orgUrl && !entry.detailPath ? (
+              <a href={entry.orgUrl} target="_blank" rel="noopener">
+                {entry.org}
+                <Icon name="external" />
+              </a>
+            ) : (
+              entry.org
+            )}
+          </span>
+        </>
+      )}
+    </div>
+    <div class="entry-date">{entry.date}</div>
+  </div>
+  <div class="meta-line">{metaLine}</div>
+  {bullets.length > 0 && (
+    <ul>
+      {bullets.map((bullet: { lead?: string; html: string }) => (
+        <li>
+          {bullet.lead && <strong>{bullet.lead}</strong>}{" "}
+          <Fragment set:html={renderRichText(bullet.html, base)} />
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

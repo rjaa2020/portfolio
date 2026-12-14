@@ -3,7 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import graduationPhoto from "../assets/images/rahul-graduation.jpg";
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+import { academicEntries, renderRichText } from "../data/career.js";
+import { getBase } from "../utils/url.js";
+
+const base = getBase();
 ---
 <Layout title="Academic — Rahul Jain">
   <div class="wrap">
@@ -12,60 +15,51 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <Image class="page-photo" src={graduationPhoto} alt="Rahul Jain with family at Pomona College graduation" width={1600} height={1297} style="margin-left:auto;margin-right:auto;" />
 
     <section>
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role"><a href="https://neuroai.neuromatch.io/" target="_blank" rel="noopener">Neuromatch Academy — NeuroAI<Icon name="external" /></a></span></div>
-          <div class="entry-date">July 2026</div>
+      {academicEntries.map((item) => (
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <span class="entry-role">
+                {item.url ? (
+                  <a href={item.url} target="_blank" rel="noopener">
+                    {item.title}
+                    <Icon name="external" />
+                  </a>
+                ) : (
+                  item.title
+                )}
+              </span>
+              {item.org && (
+                <>
+                  {" "}
+                  <span class="entry-org">
+                    ·{" "}
+                    {item.orgUrl ? (
+                      <a href={item.orgUrl} target="_blank" rel="noopener">
+                        {item.org}
+                        <Icon name="external" />
+                      </a>
+                    ) : (
+                      item.org
+                    )}
+                  </span>
+                </>
+              )}
+              {item.badge && (
+                <>
+                  {" "}
+                  <span class="tag tag-degree">{item.badge}</span>
+                </>
+              )}
+            </div>
+            <div class="entry-date">{item.date}</div>
+          </div>
+          {item.metaLine && <div class="meta-line">{item.metaLine}</div>}
+          {item.descHtml && (
+            <p class="project-desc" set:html={renderRichText(item.descHtml, base)} />
+          )}
         </div>
-        <p class="project-desc">
-          Two-week full-time intensive on computational principles of learning and generalization shared
-          across neuroscience, cognitive science, and machine learning — task structure, model
-          architectures, and learning rules.
-        </p>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">B.A. Computer Science</span> <span class="entry-org">· <a href="https://www.pomona.edu/" target="_blank" rel="noopener">Pomona College<Icon name="external" /></a></span> <span class="tag tag-degree">Degree</span></div>
-          <div class="entry-date">May 2024</div>
-        </div>
-        <div class="meta-line">Claremont, CA · Cumulative GPA 3.7, Data Science GPA 3.9</div>
-        <p class="project-desc">
-          Coursework: Machine Learning, Data Mining, Applied Algorithms, Statistics, Linear Algebra,
-          Neural Network Dynamics.
-        </p>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">RLCIE Fellow</span> <span class="entry-org">· <a href="https://www.cmc.edu/rlcie/programs/fellows-program" target="_blank" rel="noopener">Randall Lewis Center for Innovation &amp; Entrepreneurship<Icon name="external" /></a></span></div>
-          <div class="entry-date">May 2024</div>
-        </div>
-        <div class="meta-line">Claremont McKenna College</div>
-        <p class="project-desc">
-          A cross-registration designation open to students across the Claremont Colleges who engage
-          substantially with RLCIE's experiential entrepreneurship programs. Earned by completing the
-          program's academic coursework requirement, using my senior thesis to satisfy the capstone
-          requirement, and completing the required entrepreneurship workshops.
-        </p>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role">Study Abroad</span> <span class="entry-org">· <a href="https://www.ait-budapest.com/" target="_blank" rel="noopener">Aquincum Institute of Technology<Icon name="external" /></a></span></div>
-          <div class="entry-date">Spring 2023</div>
-        </div>
-        <div class="meta-line">Budapest, Hungary</div>
-        <p class="project-desc">Deep Learning and Data Science coursework.</p>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div><span class="entry-role"><a href="https://bsd405.org/schools/bellevue-high-school/" target="_blank" rel="noopener">Bellevue High School<Icon name="external" /></a></span> <span class="tag tag-degree">Degree</span></div>
-          <div class="entry-date">June 2020</div>
-        </div>
-        <div class="meta-line">Bellevue, WA</div>
-      </div>
+      ))}
     </section>
   </div>
 </Layout>

@@ -1,9 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
+import ExperienceEntry from "../components/ExperienceEntry.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 import { Image } from "astro:assets";
 import headshot from "../assets/images/rahul-headshot.jpg";
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+import { profile } from "../data/profile.js";
+import { getExperiences, getProjects } from "../data/career.js";
+import { getBase, withBase } from "../utils/url.js";
+
+const base = getBase();
+const homeExperiences = getExperiences({ page: "home", detailLevel: "home" });
+const homeProjects = getProjects({ detailLevel: "home" });
 ---
 <Layout>
   <div class="wrap">
@@ -11,8 +19,8 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       <div class="header-top">
         <Image class="headshot" src={headshot} alt="Rahul Jain" />
         <div>
-          <div class="name">Rahul Jain <span class="citizen-note">US Citizen</span></div>
-          <div class="tagline">Forward Deployed Engineer at Shields Health Solutions — shipping production AI and data tools in regulated healthcare.</div>
+          <div class="name">{profile.name} <span class="citizen-note">{profile.citizenship}</span></div>
+          <div class="tagline">{profile.tagline}</div>
         </div>
       </div>
       <nav>
@@ -75,110 +83,23 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <section id="experience">
       <h2 class="section-title">Experience</h2>
       <div class="timeline">
-        <div class="entry">
-          <span class="timeline-node timeline-node--current" aria-hidden="true"><Icon name="shield" size={15} /></span>
-          <div class="entry-head">
-            <div><span class="entry-role">Forward Deployed Engineer</span> <span class="entry-org">· <a href="https://www.shieldsrx.com/" target="_blank" rel="noopener">Shields Health Solutions<Icon name="external" /></a></span></div>
-            <div class="entry-date">Nov 2026 – Present</div>
-          </div>
-          <div class="meta-line">Seattle, WA (Remote)</div>
-          <ul>
-            <li><strong>Reversible PHI gateway &amp; P&amp;L pipeline:</strong> Built a local-first PHI detection and tokenization engine so we can safely send messy CSVs from ~80 partner hospitals to LLMs for schema inference and P&amp;L aggregation.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <span class="timeline-node" aria-hidden="true"><Icon name="aerospace" size={15} /></span>
-          <div class="entry-head">
-            <div><span class="entry-role">Forward Deployed Software Engineer</span> <span class="entry-org">· <a href="https://www.3ds.com/" target="_blank" rel="noopener">Dassault Systèmes<Icon name="external" /></a></span></div>
-            <div class="entry-date">Jul 2024 – Nov 2026</div>
-          </div>
-          <div class="meta-line">Seattle, WA</div>
-          <ul>
-            <li><strong>Enterprise delivery:</strong> Embedded with Boeing, Lockheed Martin, NVIDIA, Ford, Eaton, and Parker Hannifin to turn vague problems into shipped 0-to-1 software.</li>
-            <li><strong>License platform (Lockheed Martin):</strong> Built a platform tracking 200,000+ licenses, then generalized the architecture for rollout across other enterprise clients.</li>
-            <li><strong>ITAR data migration (Parker Hannifin):</strong> Served as ITAR compliance POC while migrating 3M+ CATParts/CATProducts records with strict referential integrity.</li>
-            <li><strong>Validation &amp; CI/CD (NVIDIA):</strong> Co-designed SysML validation plugins that cut a 2M-part model check from 6 hours weekly to 5 minutes daily, plus Python CI/CD automation that cut deployment errors by 70%.</li>
-            <li><strong>0-to-1 prototypes:</strong> Built a bill-of-materials semantic graph tool for Eaton, partnered with Ford on part-reuse analytics, and won a company-wide pitch competition for a Humanoid Robotics strategy.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <span class="timeline-node" aria-hidden="true"><Icon name="lab" size={15} /></span>
-          <div class="entry-head">
-            <div><span class="entry-role">ML Research Assistant</span> <span class="entry-org">· <a href="https://www.kecksci.claremont.edu/default.asp" target="_blank" rel="noopener">W.M. Keck Science Center<Icon name="external" /></a></span></div>
-            <div class="entry-date">May – Aug 2023</div>
-          </div>
-          <div class="meta-line">Claremont, CA</div>
-          <ul>
-            <li><strong>RL vs. human benchmarking:</strong> Built an evaluation harness comparing reinforcement-learning agents against 10,000+ human players, surfacing systematic differences in exploration, persistence, and learning curves.</li>
-            <li><strong>Publication:</strong> Presented findings at the <a href="https://www.neuromonster.org/nm2023" target="_blank" rel="noopener">International Symposium on the Mathematics of Neuroscience<Icon name="external" /></a> in Rhodes, Greece.</li>
-          </ul>
-        </div>
+        {homeExperiences.map((entry) => (
+          <ExperienceEntry entry={entry} base={base} />
+        ))}
       </div>
 
-      <p style="margin-top:16px;"><a href={base + "experience/"}>Full experience (2020–2026) &rarr;</a></p>
+      <p style="margin-top:16px;"><a href={withBase("experience/")}>Full experience (2020–2026) &rarr;</a></p>
     </section>
 
     <section id="projects">
       <h2 class="section-title">Projects</h2>
       <p class="lede">Side projects outside my day job — for the fuller research story, see below.</p>
 
-      <div class="project-card">
-        <div class="project-title">
-          <span>Woodshed</span>
-          <span class="project-date">Winter 2026</span>
-        </div>
-        <p class="project-desc">
-          An adaptive ear-training quiz app for seventh-chord note naming, built around a Python
-          engine that's the single source of truth for chord logic, served via FastAPI to a Node.js
-          web GUI. Includes a Circle-of-Fifths key selector, adaptive prompt sampling weighted toward
-          weaker key/quality pairs, and <strong>Jazz 1460 iReal chart integration</strong> for song-specific practice. Live at <a href="https://woodshed-195c.onrender.com" target="_blank" rel="noopener">woodshed-195c.onrender.com<Icon name="external" /></a>.
-        </p>
-        <div class="tag-row">
-          <span class="tag tag--data">Python</span>
-          <span class="tag tag--data">FastAPI</span>
-          <span class="tag tag--music">Music Theory</span>
-          <span class="tag tag--music">Ear Training</span>
-        </div>
-      </div>
+      {homeProjects.map((project) => (
+        <ProjectCard project={project} mode="card" base={base} />
+      ))}
 
-      <div class="project-card">
-        <div class="project-title">
-          <span>Mizen</span>
-          <span class="project-date">Winter 2025</span>
-        </div>
-        <p class="project-desc">
-          A dual-layer retrieval-augmented generation pipeline — JSON-LD schema enforcement backed
-          by a Llama 3.3-70B fallback — that extracts and normalizes structured recipe data from
-          <strong>1,000+ live web sources</strong>. In production at <a href="https://mizen.recipes" target="_blank" rel="noopener">mizen.recipes</a>.
-        </p>
-        <div class="tag-row">
-          <span class="tag tag--ai">RAG</span>
-          <span class="tag tag--ai">LLM</span>
-          <span class="tag tag--data">JSON-LD</span>
-          <span class="tag tag--ai">Llama 3.3</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-title">
-          <span>Medley Vox</span>
-          <span class="project-date">Fall 2023</span>
-        </div>
-        <p class="project-desc">
-          Multi-singer detection and speaker diarization: an RNN model identifying overlapping
-          vocal identities using 512-dimensional SpeechBrain x-vector embeddings, <strong>outperforming
-          two established benchmarks</strong> on held-out test data.
-        </p>
-        <div class="tag-row">
-          <span class="tag tag--ai">RNN</span>
-          <span class="tag tag--ai">Speaker Diarization</span>
-          <span class="tag tag--ai">SpeechBrain</span>
-        </div>
-      </div>
-
-      <p style="margin-top:8px;"><a href={base + "experience/"}>More side projects &rarr;</a></p>
+      <p style="margin-top:8px;"><a href={withBase("experience/")}>More side projects &rarr;</a></p>
     </section>
 
     <section id="research">
@@ -215,11 +136,11 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 
     <section id="contact">
       <h2 class="section-title">Contact</h2>
-      <p>Based in Seattle, WA. Open to conversations about strategy &amp; analytics roles, data platforms, and applied ML.</p>
+      <p>{profile.contactBlurb}</p>
       <div class="contact-links">
-        <a href="mailto:rjaa2024@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/rahulj24" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/rjaa2020" target="_blank" rel="noopener">GitHub</a>
+        <a href={profile.links.email}>Email</a>
+        <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
   </div>

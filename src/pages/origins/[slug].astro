@@ -1,0 +1,37 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { origins } from "../../data/origins.js";
+import { renderRichText } from "../../data/career.js";
+import { getBase, withBase } from "../../utils/url.js";
+
+export function getStaticPaths() {
+  return origins.map((origin) => ({
+    params: { slug: origin.slug },
+    props: { origin },
+  }));
+}
+
+const { origin } = Astro.props;
+const base = getBase();
+---
+<Layout title={origin.pageTitle ?? `${origin.title} — Rahul Jain`} description={origin.description}>
+  <div class="wrap">
+    <a class="back-link" href={withBase("origins/")}>&larr; Origins</a>
+    <h1 class="page-title" set:html={renderRichText(origin.headingHtml ?? origin.title, base)} />
+    <p class="page-lede">{origin.lede}</p>
+    <section>
+      {(origin.paragraphs ?? []).map((p: string) => (
+        <p class="blurb" set:html={renderRichText(p, base)} />
+      ))}
+
+      {(origin.abstracts ?? []).map((abs: { label: string; paragraphs: string[] }) => (
+        <div class="abstract-quote">
+          <span class="abstract-label">{abs.label}</span>
+          {abs.paragraphs.map((p: string) => (
+            <p set:html={renderRichText(p, base)} />
+          ))}
+        </div>
+      ))}
+    </section>
+  </div>
+</Layout>

@@ -601,3 +601,211 @@ export const decodeBase64UnitVectors = (base64 = "", count = 0, dims = 384) => {
 
   return vectors;
 };
+
+const stripRichText = (html = "") =>
+  cleanInlineHtml(String(html).replace(/\{\{base\}\}/g, "/"));
+
+const formatExperienceSections = (items = [], anchor = "") =>
+  items.map((entry) => {
+    const heading =
+      entry.org && entry.org !== entry.role ? `${entry.role} · ${entry.org}` : entry.role;
+    const paragraphs = (entry.resolved?.bullets ?? [])
+      .map((b) => stripRichText(`${b.lead ? `${b.lead} ` : ""}${b.html}`))
+      .filter(Boolean);
+    return { heading, anchor, paragraphs };
+  });
+
+const formatProjectSections = (items = [], anchor = "") =>
+  items.map((project) => ({
+    heading: project.title,
+    anchor,
+    paragraphs: [stripRichText(project.resolved?.html ?? "")].filter(Boolean),
+  }));
+
+/**
+ * Builds structured search sections for pages whose content is sourced from
+ * `src/data/career.js` and `src/data/origins.js`.
+ */
+export const buildCareerSearchSections = ({
+  experiences = [],
+  projects = [],
+  academicEntries = [],
+  musicEntries = [],
+  researchEntries = [],
+  publications = [],
+  origins = [],
+  originCategories = [],
+  resolveVariant,
+}) => {
+  const sectionsByPath = new Map();
+
+  const homeExp = experiences
+    .filter((e) => e.pages?.includes("home"))
+    .map((e) => ({ ...e, resolved: resolveVariant(e, "home") }));
+  const homeProj = projects.map((p) => ({ ...p, resolved: resolveVariant(p, "home") }));
+  sectionsByPath.set("", [
+    ...formatExperienceSections(homeExp, "#experience"),
+    ...formatProjectSections(homeProj, "#projects"),
+  ]);
+
+  const expAll = experiences
+    .filter((e) => e.pages?.includes("experience"))
+    .map((e) => ({ ...e, resolved: resolveVariant(e, "experience") }));
+  const expProj = projects.map((p) => ({ ...p, resolved: resolveVariant(p, "experience") }));
+  sectionsByPath.set("experience/", [
+    ...formatExperienceSections(expAll, ""),
+    ...formatProjectSections(expProj, ""),
+  ]);
+
+  for (const entry of experiences) {
+    if (!entry.slug || !entry.variants?.detail) continue;
+    const d = entry.variants.detail;
+    const sections = [];
+    if (d.introHtml) {
+      sections.push({
+        heading: entry.org || entry.role,
+        anchor: "",
+        paragraphs: [stripRichText(d.introHtml)].filter(Boolean),
+      });
+    }
+    for (const sub of d.subEntries ?? []) {
+      sections.push({
+        heading: stripRichText(sub.titleHtml),
+        anchor: "",
+        paragraphs: [stripRichText(sub.descHtml)].filter(Boolean),
+      });
+    }
+    if ((d.bullets ?? []).length > 0 || d.closingHtml) {
+      sections.push({
+        heading: entry.role,
+        anchor: "",
+        paragraphs: [
+          ...(d.bullets ?? []).map((b) => stripRichText(b)),
+          ...(d.closingHtml ? [stripRichText(d.closingHtml)] : []),
+        ].filter(Boolean),
+      });
+    }
+    sectionsByPath.set(`experience/${entry.slug}/`, sections);
+  }
+
+  sectionsByPath.set(
+    "academic/",
+    academicEntries.map((item) => ({
+      heading: item.org ? `${item.title} · ${item.org}` : item.title,
+      anchor: "",
+      paragraphs: [
+        ...(item.metaLine && /GPA/i.test(item.metaLine) ? [item.metaLine] : []),
+        ...(item.descHtml ? [stripRichText(item.descHtml)] : []),
+      ].filter(Boolean),
+    }))
+  );
+
+  sectionsByPath.set(
+    "music/",
+    musicEntries.map((item) => ({
+      heading: item.title,
+      anchor: "",
+      paragraphs: [stripRichText(item.descHtml)].filter(Boolean),
+    }))
+  );
+
+  const researchSections = researchEntries.map((item) => ({
+    heading: item.title,
+    anchor: item.anchor ? `#${item.anchor}` : "",
+    paragraphs: [
+      ...(item.blurbHtml ? [stripRichText(item.blurbHtml)] : []),
+      ...(item.introHtml ? [stripRichText(item.introHtml)] : []),
+      ...(item.findings ?? []).map((f) => `${f.term}: ${stripRichText(f.def)}`),
+      ...(item.bodyParagraphs ?? []).map((p) => stripRichText(p)),
+    ].filter(Boolean),
+  }));
+  if (publications.length > 0) {
+    researchSections.push({
+      heading: "Publications & Presentations",
+      anchor: "",
+      paragraphs: publications.map((p) => stripRichText(p)).filter(Boolean),
+    });
+  }
+  sectionsByPath.set("research/", researchSections);
+
+  sectionsByPath.set(
+    "origins/",
+    originCategories.map((cat) => ({
+      heading: cat.title,
+      anchor: "",
+      paragraphs: origins
+        .filter((o) => o.category === cat.id)
+        .map((o) => `${o.title} (${o.date}): ${o.teaser}`),
+    }))
+  );
+
+  for (const origin of origins) {
+    const sections = [
+      {
+        heading: origin.title,
+        anchor: "",
+        paragraphs: (origin.paragraphs ?? []).map((p) => stripRichText(p)).filter(Boolean),
+      },
+    ];
+    for (const abs of origin.abstracts ?? []) {
+      sections.push({
+        heading: abs.label,
+        anchor: "",
+        paragraphs: (abs.paragraphs ?? []).map((p) => stripRichText(p)).filter(Boolean),
+      });
+    }
+    sectionsByPath.set(`origins/${origin.slug}/`, sections);
+  }
+
+  return sectionsByPath;
+};
+
+/**
+ * Discovers static `.astro` pages AND dynamic `[slug]` pages derived from
+ * `career.js` and `origins.js`, returning unified metadata for Layout & search-index.
+ */
+export const discoverAllSitePages = (
+  rawAstroFilesMap = {},
+  searchablePagesOverrides = [],
+  { experiences = [], origins = [] } = {},
+  base = "/"
+) => {
+  const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+  const staticPages = discoverSitePages(rawAstroFilesMap, searchablePagesOverrides, normalizedBase);
+  const byPath = new Map(staticPages.map((p) => [p.path, p]));
+
+  for (const entry of experiences) {
+    if (!entry.slug || !entry.variants?.detail) continue;
+    const routePath = `experience/${entry.slug}/`;
+    const d = entry.variants.detail;
+    const title = (d.pageTitle || entry.role).replace(/\s+[—–-]\s+Rahul Jain$/i, "").trim();
+    byPath.set(routePath, {
+      title,
+      path: routePath,
+      description: d.description || "",
+      keywords: [...(entry.keywords ?? [])],
+      tags: [...(entry.careerTags ?? [])],
+      date: entry.date || "",
+      url: normalizedBase + routePath,
+      section: "Experience",
+      rawSource: "",
+    });
+  }
+
+  for (const origin of origins) {
+    const routePath = `origins/${origin.slug}/`;
+    byPath.set(routePath, {
+      title: origin.title,
+      path: routePath,
+      description: origin.description || origin.teaser || "",
+      keywords: [...(origin.keywords ?? [])],
+      tags: [...(origin.careerTags ?? [])],
+      date: origin.date || "",
+      url: normalizedBase + routePath,
+      section: "Origins",
+      rawSource: "",
+    });
+  }
+
+  return Array.from(byPath.values());
+};
