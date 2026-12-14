@@ -15,7 +15,7 @@ const homeProjects = getProjects({ detailLevel: "home" });
 ---
 <Layout>
   <div class="wrap">
-    <header class="site-header">
+    <header class="site-header" style="padding-bottom: 20px;">
       <div class="header-top">
         <Image class="headshot" src={headshot} alt="Rahul Jain" />
         <div>
@@ -23,14 +23,6 @@ const homeProjects = getProjects({ detailLevel: "home" });
           <div class="tagline">{profile.tagline}</div>
         </div>
       </div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#research">Research</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
     </header>
 
     <section id="about">
