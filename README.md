@@ -15,8 +15,8 @@ npm run test     # run vitest suite
 
 Every branch deploys automatically, each to its own URL:
 
-- `main` deploys to the repo's GitHub Pages root (`rjaa2020.github.io/portfolio/`).
-- Any other branch deploys to `rjaa2020.github.io/portfolio/{branch}/` (e.g. `dev` -> `/portfolio/dev/`).
+- `main` deploys to the custom domain root (`rahulj.fyi/`).
+- Any other branch deploys to `rahulj.fyi/{branch}/` (e.g. `dev` -> `rahulj.fyi/dev/`).
 
 Pushing to any branch triggers `.github/workflows/deploy-portfolio.yml`, which discovers every branch on the repo, builds each one with the right base path, and republishes the combined site via GitHub Pages. To remove a branch's deployed preview, delete the branch and manually re-run the workflow from the Actions tab (deletion alone doesn't trigger a redeploy).
 

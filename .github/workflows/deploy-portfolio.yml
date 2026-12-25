@@ -45,15 +45,15 @@ jobs:
         with:
           node-version: 22
 
-      # main deploys to the site root (/portfolio); every other branch gets
-      # its own subpath (/portfolio/{branch}).
+      # main deploys to the site root (/); every other branch gets
+      # its own subpath (/{branch}).
       - name: Compute SITE_BASE for this branch
         id: base
         run: |
           if [ "${{ matrix.branch }}" = "main" ]; then
-            echo "value=/portfolio" >> "$GITHUB_OUTPUT"
+            echo "value=/" >> "$GITHUB_OUTPUT"
           else
-            echo "value=/portfolio/${{ matrix.branch }}" >> "$GITHUB_OUTPUT"
+            echo "value=/${{ matrix.branch }}" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Cache Transformers.js embedding model
