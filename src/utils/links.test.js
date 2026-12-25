@@ -18,7 +18,8 @@ const DIST_DIR = path.resolve(ROOT_DIR, "dist");
 const PAGES_DIR = path.resolve(ROOT_DIR, "src/pages");
 const PUBLIC_DIR = path.resolve(ROOT_DIR, "public");
 const WRITING_DIR = path.resolve(ROOT_DIR, "src/content/writing");
-const SITE_BASE = "/portfolio";
+const rawBase = process.env.SITE_BASE ?? "/";
+const SITE_BASE = rawBase === "/" ? "" : rawBase.replace(/\/+$/, "");
 
 function walkFiles(dir, ext) {
   const results = [];
@@ -89,9 +90,9 @@ function resolveDistTarget(fromFile, rawTarget) {
     targetFile = fromFile;
   } else {
     let relPath = pathname;
-    if (relPath.startsWith(`${SITE_BASE}/`)) {
+    if (SITE_BASE && relPath.startsWith(`${SITE_BASE}/`)) {
       relPath = relPath.slice(SITE_BASE.length);
-    } else if (relPath === SITE_BASE) {
+    } else if (SITE_BASE && relPath === SITE_BASE) {
       relPath = "/";
     }
 
