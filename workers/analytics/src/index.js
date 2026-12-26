@@ -1,3 +1,6 @@
+import { renderDashboardHtml } from "./dashboard.js";
+import { getDashboard, getSessions } from "./queries.js";
+
 const DEFAULT_ALLOWED_ORIGINS = ["https://rahulj.fyi", "http://localhost:4321"];
 
 function parseAllowedOrigins(env) {
@@ -16,8 +19,8 @@ function buildCorsHeaders(origin, allowedOrigins) {
   const headers = { Vary: "Origin" };
   if (origin && allowedOrigins.includes(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
-    headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
-    headers["Access-Control-Allow-Headers"] = "Content-Type";
+    headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization";
     headers["Access-Control-Max-Age"] = "86400";
   }
   return headers;
@@ -127,6 +130,12 @@ async function recordClick(db, payload) {
   return { ok: true };
 }
 
+function isAuthorizedRead(request, env) {
+  if (!env?.READ_API_KEY) return true;
+  const auth = request.headers.get("Authorization") || "";
+  return auth === `Bearer ${env.READ_API_KEY}`;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -139,6 +148,50 @@ export default {
         return jsonResponse(403, { error: "Origin not allowed" }, corsHeaders);
       }
       return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    if (url.pathname === "/" && request.method === "GET") {
+      return new Response(renderDashboardHtml(), {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      });
+    }
+
+    if (url.pathname === "/sessions" || url.pathname === "/dashboard") {
+      if (request.method !== "GET") {
+        return jsonResponse(405, { error: "Method not allowed" }, corsHeaders);
+      }
+      if (!isAuthorizedRead(request, env)) {
+        return jsonResponse(401, { error: "Unauthorized" }, corsHeaders);
+      }
+
+      try {
+        if (url.pathname === "/sessions") {
+          const data = await getSessions(env.DB, {
+            days: url.searchParams.get("days"),
+            viewType: url.searchParams.get("viewType"),
+            query: url.searchParams.get("query"),
+            date: url.searchParams.get("date"),
+            location: url.searchParams.get("location"),
+          });
+          return jsonResponse(200, data, corsHeaders);
+        }
+
+        const data = await getDashboard(env.DB, {
+          days: url.searchParams.get("days"),
+          viewType: url.searchParams.get("viewType"),
+        });
+        return jsonResponse(200, data, corsHeaders);
+      } catch (err) {
+        console.error(
+          JSON.stringify({
+            event: "analytics_query_error",
+            path: url.pathname,
+            message: err instanceof Error ? err.message : String(err),
+          })
+        );
+        return jsonResponse(500, { error: "Internal error" }, corsHeaders);
+      }
     }
 
     if (url.pathname !== "/collect") {

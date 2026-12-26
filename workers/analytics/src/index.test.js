@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
 import worker from "./index.js";
+import { normalizeDays } from "./queries.js";
 
 function createMockDb() {
   const calls = [];
@@ -11,10 +12,65 @@ function createMockDb() {
 
   return {
     calls,
+    async batch(stmts) {
+      return Promise.all(stmts.map((s) => s.all()));
+    },
     prepare(sql) {
       return {
         bind(...params) {
           return {
+            async all() {
+              calls.push({ op: "all", sql, params });
+              if (sql.includes("FROM session_views sv")) {
+                return {
+                  results: [
+                    {
+                      session_id: "sess-123",
+                      view_type: "prod",
+                      started_at: "2026-12-25T10:00:00.000Z",
+                      last_activity_at: "2026-12-25T10:01:30.000Z",
+                      duration_seconds: 90,
+                      page_views: 2,
+                      clicks: 1,
+                      location: "Seattle, US",
+                      entry_path: "/",
+                      referrer: null,
+                    },
+                  ],
+                };
+              }
+              if (sql.includes("AS avg_session_seconds")) {
+                return {
+                  results: [
+                    {
+                      page_views: 2,
+                      sessions: 1,
+                      clicks: 1,
+                      avg_pages_per_session: 2,
+                      avg_session_seconds: 90,
+                    },
+                  ],
+                };
+              }
+              if (sql.includes("GROUP BY date_key")) {
+                return {
+                  results: [{ date_key: "2026-12-25", page_views: 2, sessions: 1 }],
+                };
+              }
+              if (sql.includes("GROUP BY path")) {
+                return { results: [{ path: "/", page_views: 2, sessions: 1 }] };
+              }
+              if (sql.includes("GROUP BY source")) {
+                return { results: [{ source: "Direct", sessions: 1 }] };
+              }
+              if (sql.includes("GROUP BY location")) {
+                return { results: [{ location: "Seattle, US", sessions: 1 }] };
+              }
+              if (sql.includes("GROUP BY view_type")) {
+                return { results: [{ view_type: "prod", sessions: 1, page_views: 2 }] };
+              }
+              return { results: [] };
+            },
             async run() {
               calls.push({ op: "run", sql, params });
               if (sql.startsWith("INSERT OR IGNORE INTO geo")) {
@@ -172,5 +228,61 @@ describe("portfolio-analytics worker", () => {
     expect(clickInsert.params[0]).toBe("sess-456");
     expect(clickInsert.params[2]).toBe("link");
     expect(clickInsert.params[6]).toHaveLength(200);
+  });
+
+  it("normalizes days parameter and serves GET /sessions and GET /dashboard", async () => {
+    expect(normalizeDays(undefined)).toBeNull();
+    expect(normalizeDays("all")).toBeNull();
+    expect(normalizeDays("7")).toBe(7);
+    expect(normalizeDays(-3)).toBeNull();
+
+    const env = { DB: createMockDb(), READ_API_KEY: "secret-token" };
+
+    const unauth = await worker.fetch(makeRequest("/sessions", { method: "GET" }), env);
+    expect(unauth.status).toBe(401);
+
+    const authHeaders = new Headers({
+      Origin: "https://rahulj.fyi",
+      Authorization: "Bearer secret-token",
+    });
+
+    const sessionsRes = await worker.fetch(
+      new Request("https://portfolio-analytics.rahjain2002.workers.dev/sessions?days=7&viewType=prod", {
+        method: "GET",
+        headers: authHeaders,
+      }),
+      env
+    );
+    expect(sessionsRes.status).toBe(200);
+    const sessions = await sessionsRes.json();
+    expect(sessions).toHaveLength(1);
+    expect(sessions[0].session_id).toBe("sess-123");
+
+    const dashRes = await worker.fetch(
+      new Request("https://portfolio-analytics.rahjain2002.workers.dev/dashboard?days=30", {
+        method: "GET",
+        headers: authHeaders,
+      }),
+      env
+    );
+    expect(dashRes.status).toBe(200);
+    const dash = await dashRes.json();
+    expect(dash.metrics.page_views).toBe(2);
+    expect(dash.trend[0]).toEqual({
+      date: "Dec 25",
+      date_key: "2026-12-25",
+      page_views: 2,
+      sessions: 1,
+    });
+    expect(dash.siteTypes[0].view_type).toBe("prod");
+  });
+
+  it("serves the dashboard HTML UI on GET /", async () => {
+    const env = { DB: createMockDb() };
+    const res = await worker.fetch(makeRequest("/", { method: "GET" }), env);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toContain("text/html");
+    const html = await res.text();
+    expect(html).toContain("Portfolio Analytics");
   });
 });
